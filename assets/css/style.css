@@ -1894,3 +1894,7 @@ body.entry-locked { overflow: hidden; }
  .post-tags{margin-top:10px;margin-bottom:14px}
  .feed-project-card{margin-top:15px}
 }
+
+
+/* Search results can deep-link to individual entries without hiding beneath the sticky header. */
+.post[id],.note-card[id]{scroll-margin-top:72px}
