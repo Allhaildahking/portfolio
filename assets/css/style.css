@@ -1804,3 +1804,41 @@ body.entry-locked { overflow: hidden; }
 .github-streak-image{display:block;width:100%;height:auto;min-height:1px}
 .github-streak-note{margin:7px 2px 0;color:var(--muted);font-size:9px;line-height:1.45}
 @media(max-width:760px){.github-streak-section{padding:12px 14px}.github-streak-heading h2{font-size:13px}.github-streak-image-link{max-width:100%;border-radius:8px}}
+
+/* Keep the profile and activity card on one consistent mobile column */
+@media (max-width: 760px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .app-shell,
+  .timeline,
+  .profile-page,
+  .github-streak-section,
+  .profile-tabs,
+  .profile-details,
+  .post,
+  .timeline-footer {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .app-shell {
+    margin-inline: auto;
+  }
+  .github-streak-section {
+    padding: 12px 14px;
+  }
+  .github-streak-image-link {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+  .github-streak-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+}
