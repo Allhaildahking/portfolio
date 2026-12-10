@@ -10,6 +10,7 @@
     { path: "index.html", label: "POST" },
     { path: "about.html", label: "PROFILE" },
     { path: "projects.html", label: "PROJECT" },
+    { path: "explore.html", label: "NOTE" },
     { path: "contact.html", label: "CONTACT" }
   ];
   const escapeHtml = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({
@@ -28,6 +29,7 @@
         const doc = new DOMParser().parseFromString(html, "text/html");
         const selectors = page.label === "POST" ? ".post" :
           page.label === "PROJECT" ? ".project-tile" :
+          page.label === "NOTE" ? ".note-card" :
           page.label === "CONTACT" ? ".contact-card" : ".profile-body, .profile-details";
         return [...doc.querySelectorAll(selectors)].map((node) => {
           const title = node.querySelector("h1,h2,h3,strong")?.textContent?.trim() || page.label;
