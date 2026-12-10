@@ -1797,10 +1797,10 @@ body.entry-locked { overflow: hidden; }
 /* Compact live GitHub contribution card */
 .github-streak-section{padding:14px 18px 13px;border-bottom:1px solid var(--line)}
 .github-streak-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.github-streak-heading span{display:block;color:#a88b52;font:8px var(--mono);letter-spacing:.13em;margin-bottom:3px}
+.github-streak-heading span{display:block;color:var(--blue);font:8px var(--mono);letter-spacing:.13em;margin-bottom:3px}
 .github-streak-heading h2{margin:0;color:var(--text);font-size:14px;letter-spacing:-.03em}
 .github-streak-heading>a{color:var(--muted);font-size:9px;white-space:nowrap}
-.github-streak-image-link{display:block;width:100%;max-width:470px;margin:0 auto;overflow:hidden;border:1px solid #29251d;border-radius:9px;background:#08090b}
+.github-streak-image-link{display:block;width:100%;max-width:470px;margin:0 auto;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#08090b}
 .github-streak-image{display:block;width:100%;height:auto;min-height:1px}
 .github-streak-note{margin:7px 2px 0;color:var(--muted);font-size:9px;line-height:1.45}
 @media(max-width:760px){.github-streak-section{padding:12px 14px}.github-streak-heading h2{font-size:13px}.github-streak-image-link{max-width:100%;border-radius:8px}}
