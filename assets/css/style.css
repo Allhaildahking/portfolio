@@ -1876,3 +1876,21 @@ body.entry-locked { overflow: hidden; }
     box-sizing: border-box !important;
   }
 }
+
+
+/* Portfolio polish: clearer mobile states, spacing and contact hierarchy */
+.mobile-bottom a[aria-current="page"]{color:var(--blue)!important}
+.mobile-bottom a[aria-current="page"] small{color:var(--blue)!important}
+.post-tags{margin-top:10px;margin-bottom:12px}
+.feed-project-card{margin-top:15px}
+.contact-hero-copy{display:block;max-width:520px;line-height:1.65}
+.contact-intro .contact-primary-cta{display:inline-flex;margin-top:18px}
+.note-card[hidden]{display:none!important}
+.note-card .news-card-main{padding:16px 17px}
+.note-card .news-headline{display:block;margin:9px 0 7px}
+@media(max-width:760px){
+ .contact-intro .contact-primary-cta{display:flex;width:max-content;max-width:100%;margin-top:18px}
+ .contact-hero-copy{max-width:100%}
+ .post-tags{margin-top:10px;margin-bottom:14px}
+ .feed-project-card{margin-top:15px}
+}
