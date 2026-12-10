@@ -4,9 +4,9 @@ A social-first personal website for **Destiny Growrich** (@allhaildahking). The 
 
 ## Pages
 - **Home:** the feed. Build logs, thoughts, and project updates.
-- **Explore:** AI, tech, and finance news.
+- **Explore:** original field notes on AI systems, software architecture, market infrastructure, and lessons from building.
 - **About:** the profile page, including the cover, avatar, bio, and background.
-- **Projects:** visual project cards with repository links.
+- **Projects:** five selected builds, led by AI Council, with honest development-stage labels and repository links.
 - **Contact:** ways to reach me online.
 
 ## Tech
