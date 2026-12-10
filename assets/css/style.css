@@ -1275,7 +1275,7 @@ button,input {
 .tile-art span,.tile-art small{position:relative;z-index:1}
 .tile-art span{font:700 24px var(--mono);color:#d8e8fb;letter-spacing:.08em;text-align:center}
 .tile-art small{font:8px var(--mono);letter-spacing:.13em;color:#8ca9c9}
-.trade-art{background:radial-gradient(circle,#3c3020,#130f0b 75%)}.radar-art{background:radial-gradient(circle,#183a2a,#0b130e 75%)}.babel-art{background:radial-gradient(circle,#3a2d20,#130f0b 75%)}.lore-art{background:radial-gradient(circle,#332641,#110d17 75%)}
+.council-art{background:radial-gradient(circle,#23466f,#0b111b 75%)}.trade-art{background:radial-gradient(circle,#3c3020,#130f0b 75%)}.radar-art{background:radial-gradient(circle,#183a2a,#0b130e 75%)}.babel-art{background:radial-gradient(circle,#3a2d20,#130f0b 75%)}.lore-art{background:radial-gradient(circle,#332641,#110d17 75%)}
 .tile-body{padding:13px}
 .tile-body h2{font-size:16px;margin:8px 0}
 .tile-body p{font-size:11px;line-height:1.65;color:var(--muted);min-height:70px;margin:0 0 11px}
