@@ -1914,3 +1914,10 @@ body.entry-locked { overflow: hidden; }
 .tile-note{font-size:9px;color:var(--dim)}
 @media(max-width:760px){.project-grid{grid-template-columns:1fr;padding:12px}.tile-art{aspect-ratio:16/9}.tile-body{padding:15px}.tile-body p{min-height:0}.tile-links a{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.tile-art img,.project-tile,.tile-links a{transition:none!important}}
+
+/* Home feed project visual */
+.feed-project-art{position:relative;overflow:hidden}
+.feed-project-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transition:transform .65s cubic-bezier(.2,.75,.2,1),opacity .35s ease}
+.feed-project-card:hover .feed-project-art img{transform:scale(1.045);opacity:.9}
+.feed-project-art span,.feed-project-art small{position:relative;z-index:1;text-shadow:0 2px 18px #000}
+@media(prefers-reduced-motion:reduce){.feed-project-art img{transition:none!important}}
