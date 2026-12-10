@@ -1921,3 +1921,87 @@ body.entry-locked { overflow: hidden; }
 .feed-project-card:hover .feed-project-art img{transform:scale(1.045);opacity:.9}
 .feed-project-art span,.feed-project-art small{position:relative;z-index:1;text-shadow:0 2px 18px #000}
 @media(prefers-reduced-motion:reduce){.feed-project-art img{transition:none!important}}
+
+
+/* Performance pass: keep scrolling and interaction work compositor-friendly. */
+html { scroll-behavior: smooth; }
+.post, .project-tile, .side-card, .trend {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+.project-tile { contain: layout paint style; }
+.post { contain: content; }
+.tile-art img, .feed-project-art img { display: none !important; }
+.tile-topline {
+  min-height: 58px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 15px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(110deg,#121c29 0%,#0d1118 58%,#0b0e13 100%);
+}
+.tile-topline .tile-stage {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  backdrop-filter: none;
+}
+.tile-index {
+  color: #64758c;
+  font: 8px var(--mono);
+  letter-spacing: .13em;
+  white-space: nowrap;
+}
+.project-tile {
+  transform: none;
+  box-shadow: none;
+  transition: border-color .16s ease;
+}
+.project-tile:hover {
+  transform: none;
+  box-shadow: 0 8px 24px #0005;
+  border-color: #40536b;
+}
+.feed-project-art {
+  align-items: flex-start;
+  padding-left: 18px;
+  background: linear-gradient(110deg,#142238 0%,#0c121c 62%,#0a0d12 100%);
+}
+.feed-project-art:before, .feed-project-art:after { display: none; }
+.feed-project-art img { display: none !important; }
+.feed-project-art span { font-size: 21px; letter-spacing: .08em; }
+.feed-project-art small { letter-spacing: .12em; }
+.feed-project-card:hover .feed-project-art img { transform: none; }
+.mobile-top, .page-top {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: #08090bf5;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile-links a, .post-actions a, .nav-item, .feed-project-list>a {
+    transition: color .14s ease, background-color .14s ease, border-color .14s ease;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .project-tile:hover, .news-card:hover, .feed-project-card:hover,
+  .tile-links a:hover, .news-card:hover .news-visual img {
+    transform: none;
+    filter: none;
+    box-shadow: none;
+  }
+}
+@media (max-width: 760px) {
+  .mobile-top { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .post, .project-tile { contain-intrinsic-size: auto 420px; }
+  .project-tile:hover { box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
