@@ -35,16 +35,16 @@
 <main class="timeline explore-page">
 <header class="mobile-top"><a class="brand" href="./index.html"><span class="brand-mark">A<span>.</span></span></a><strong>ALLHAILDAHKING</strong><a href="./about.html"><img src="./assets/img/1022540622_1794309018437442.jpg" alt="Hooded avatar"></a></header>
 <nav class="mobile-bottom" aria-label="Mobile navigation"><a href="./index.html"><i class="ui-icon" data-lucide="house" aria-hidden="true"></i><small>Home</small></a><a href="./explore.html"><i class="ui-icon" data-lucide="search" aria-hidden="true"></i><small>Explore</small></a><a href="./projects.html"><i class="ui-icon" data-lucide="layout-grid" aria-hidden="true"></i><small>Projects</small></a><a href="./about.html"><i class="ui-icon" data-lucide="user-round" aria-hidden="true"></i><small>Profile</small></a><a href="./contact.html"><i class="ui-icon" data-lucide="mail" aria-hidden="true"></i><small>Contact</small></a></nav>
-<header class="explore-header"><h1>Explore</h1><p>What's happening in AI, tech, and the markets.</p></header>
-<div class="explore-search"><span class="search-box-icon"><i class="ui-icon" data-lucide="search" aria-hidden="true"></i></span><input id="news-search" type="search" placeholder="Search headlines and stories..." aria-label="Search news"></div>
-<nav class="explore-tabs" aria-label="News categories">
-<button class="active" data-category="top">For you</button><button data-category="ai">AI</button><button data-category="tech">Tech</button><button data-category="finance">Finance</button><button data-category="crypto">Crypto</button>
-</nav>
-<section class="explore-content">
-<div class="explore-section-heading"><div><span class="eyebrow">THE LATEST</span><h2 id="section-title">Top stories</h2></div><span class="live-indicator"><i></i> LIVE FEED</span></div>
-<div id="news-feed" class="news-feed" aria-live="polite"><div class="news-loading"><span class="loading-pulse"></span>Loading the latest stories...</div></div>
-<div class="news-source-note">Headlines are collected from Google News RSS. Stories open at their original publishers. This is a news reader, not a trading signal.</div>
-</section>
+<header class="explore-header"><h1>Notes &amp; Architecture</h1><p>Ideas, technical decisions, and lessons from the things I'm building.</p></header>
+<div class="explore-search"><span class="search-box-icon"><i class="ui-icon" data-lucide="search" aria-hidden="true"></i></span><input id="notes-search" type="search" placeholder="Search notes..." aria-label="Search notes"></div>
+<nav class="explore-tabs" aria-label="Note categories"><button class="active" data-filter="all">All notes</button><button data-filter="architecture">Architecture</button><button data-filter="building">Build logs</button><button data-filter="learning">Learning</button></nav>
+<section class="explore-content"><div class="explore-section-heading"><div><span class="eyebrow">FIELD NOTES</span><h2 id="section-title">Ideas from the workshop</h2></div><span class="live-indicator"><i></i> CURATED</span></div>
+<div id="news-feed" class="news-feed" aria-live="polite">
+<article class="news-card note-card" data-category="architecture"><div class="news-card-main"><div class="news-meta"><span class="news-source">SYSTEM DESIGN</span><span class="news-dot"></span><span class="news-category">ARCHITECTURE</span></div><h3 class="news-headline">Design for failure before adding more intelligence.</h3><p>In an AI system, model choice is only one part of reliability. Provider timeouts, malformed outputs, tool permissions, retries, and persistence need explicit boundaries. A useful fallback preserves the user's task, not merely one that returns another answer.</p><a class="news-read" href="./projects.html">Explore current builds ↗</a></div></article>
+<article class="news-card note-card" data-category="building"><div class="news-card-main"><div class="news-meta"><span class="news-source">BUILD LOG</span><span class="news-dot"></span><span class="news-category">AI SYSTEMS</span></div><h3 class="news-headline">M.A.R.S. is being built around controlled tool use.</h3><p>The goal is an assistant that can reason across a conversation, use tools through clear interfaces, and keep a human in control of consequential actions. Reliability and traceability matter as much as the model behind the interface.</p><a class="news-read" href="https://github.com/Allhaildahking/M.A.R.S" target="_blank" rel="noreferrer">View M.A.R.S. repository ↗</a></div></article>
+<article class="news-card note-card" data-category="architecture"><div class="news-card-main"><div class="news-meta"><span class="news-source">MARKET INFRASTRUCTURE</span><span class="news-dot"></span><span class="news-category">DATA PIPELINES</span></div><h3 class="news-headline">A market alert is only as good as its source and delivery path.</h3><p>Collecting headlines is the easy part. A useful pipeline needs source health checks, deduplication, impact scoring, durable event storage, and a delivery queue that retries failures without sending duplicates.</p><a class="news-read" href="https://github.com/Allhaildahking/Market-Radar-" target="_blank" rel="noreferrer">View Market Radar ↗</a></div></article>
+<article class="news-card note-card" data-category="learning"><div class="news-card-main"><div class="news-meta"><span class="news-source">LEARNING NOTES</span><span class="news-dot"></span><span class="news-category">ENGINEERING</span></div><h3 class="news-headline">Small, testable changes beat impressive-looking shortcuts.</h3><p>I prefer shipping in verifiable steps: define the behaviour, implement it, test failure paths, then clean up the interface. A green check is useful only when the check actually ran.</p><a class="news-read" href="./index.html">Read the build log ↗</a></div></article>
+</div><div class="news-source-note">Original notes from my projects and learning process. This is not a live news feed.</div></section>
 <footer class="timeline-footer">© 2026 ALLHAILDAHKING <span>MADE BY DESTINY.</span></footer>
 </main>
 <aside class="right-rail">
@@ -59,52 +59,8 @@
 <div class="right-footer">Terms · Privacy · © 2026<br><strong>ALLHAILDAHKING</strong></div>
 </aside></div>
 <script>
-const feeds={
- top:["AI and technology","artificial intelligence OR technology OR financial markets"],
- ai:["Artificial intelligence","artificial intelligence OR AI models OR AI research"],
- tech:["Technology","technology industry OR startups OR gadgets"],
- finance:["Financial markets","financial markets OR stocks OR economy OR business"],
- crypto:["Crypto","cryptocurrency OR Bitcoin OR Ethereum"]
-};
-const feed=document.querySelector("#news-feed"),title=document.querySelector("#section-title"),search=document.querySelector("#news-search");
-let active="top",stories=[];
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function timeAgo(date){const n=Date.now()-new Date(date).getTime();if(!Number.isFinite(n)||n<0)return "Recently";const m=Math.floor(n/60000);if(m<60)return m+"m ago";const h=Math.floor(m/60);if(h<24)return h+"h ago";return Math.floor(h/24)+"d ago";}
-function cleanText(value){return String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();}
-function sourceAndTitle(raw){
- const parts=String(raw||"").split(" - ");
- if(parts.length>1)return {title:parts.slice(0,-1).join(" - "),source:parts[parts.length-1]};
- return {title:String(raw||"").trim(),source:"Latest coverage"};
-}
-function render(){
- const q=search.value.trim().toLowerCase();
- const list=stories.filter(x=>(x.title+" "+x.description+" "+x.author).toLowerCase().includes(q));
- if(!list.length){feed.innerHTML='<div class="news-empty">No stories match that search. Try another phrase.</div>';return;}
- feed.innerHTML=list.map((x,i)=>{
-  const parsed=sourceAndTitle(x.title), summary=cleanText(x.description);
-  const excerpt=summary.toLowerCase().startsWith(parsed.title.toLowerCase())?"":summary.slice(0,210);
-  const source=cleanText(x.author)||parsed.source;
-  const visual=x.thumbnail?'<a class="news-visual" href="'+esc(x.link)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(x.thumbnail)+'" alt="" loading="lazy"></a>':'<div class="news-visual news-visual-placeholder"><span>AHK</span><small>THE DAILY BRIEF</small><i></i></div>';
-  return '<article class="news-card '+(i===0?'news-card-featured':'')+'">'+visual+'<div class="news-card-main"><div class="news-meta"><span class="news-source">'+esc(source)+'</span><span class="news-dot"></span><time>'+esc(timeAgo(x.pubDate))+'</time><span class="news-category">'+esc(feeds[active][0])+'</span></div><a class="news-headline" href="'+esc(x.link)+'" target="_blank" rel="noopener noreferrer">'+esc(parsed.title)+'</a>'+(excerpt?'<p>'+esc(excerpt.slice(0,i===0?250:150))+'</p>':'')+'<a class="news-read" href="'+esc(x.link)+'" target="_blank" rel="noopener noreferrer">Read full story <span>↗</span></a></div></article>';
- }).join("");
-}
-async function load(category){
- active=category;title.textContent=feeds[category][0];feed.innerHTML='<div class="news-loading"><span class="loading-pulse"></span>Loading '+feeds[category][0].toLowerCase()+' stories...</div>';
- document.querySelectorAll(".explore-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.category===category));
- const query=encodeURIComponent(feeds[category][1]+" when:7d");
- const rss="https://news.google.com/rss/search?q="+query+"&hl=en-US&gl=US&ceid=US:en";
- try{
-  const response=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss));
-  if(!response.ok)throw new Error("Feed request failed");
-  const data=await response.json();if(data.status!=="ok"||!Array.isArray(data.items))throw new Error("Feed unavailable");
-  stories=data.items.map(item=>({title:item.title,link:item.link,description:item.description,author:item.author,pubDate:item.pubDate,thumbnail:item.thumbnail||""}));
-  render();
- }catch(e){
-  stories=[];feed.innerHTML='<div class="news-empty"><strong>Could not load the live feed right now.</strong><p>The news source may be temporarily unavailable. You can still open the latest '+esc(feeds[category][0].toLowerCase())+' headlines directly.</p><a class="news-read" href="https://news.google.com/search?q='+encodeURIComponent(feeds[category][1])+'" target="_blank" rel="noopener noreferrer">Open latest headlines ↗</a></div>';
- }
-}
-document.querySelectorAll(".explore-tabs button").forEach(b=>b.addEventListener("click",()=>load(b.dataset.category)));
-search.addEventListener("input",render);
-
-load("top");
+const cards=[...document.querySelectorAll(".note-card")],search=document.querySelector("#notes-search");let filter="all";
+function filterNotes(){const q=search.value.trim().toLowerCase();cards.forEach(card=>{card.hidden=!(filter==="all"||card.dataset.category===filter)||!card.innerText.toLowerCase().includes(q);});}
+document.querySelectorAll(".explore-tabs button").forEach(button=>button.addEventListener("click",()=>{filter=button.dataset.filter;document.querySelectorAll(".explore-tabs button").forEach(b=>b.classList.toggle("active",b===button));filterNotes();}));
+search.addEventListener("input",filterNotes);
 </script><script src="./assets/js/site-search.js" defer></script></body></html>
