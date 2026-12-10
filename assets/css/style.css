@@ -1842,3 +1842,37 @@ body.entry-locked { overflow: hidden; }
     height: auto;
   }
 }
+
+/* Profile column alignment: keep hero, activity and tabs on the same track */
+@media (max-width: 760px) {
+  .app-shell,
+  .timeline {
+    display: block !important;
+    width: 100% !important;
+    max-width: 600px !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .profile-page {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  .profile-page > .cover,
+  .profile-page > .profile-body,
+  .profile-page > .github-streak-section,
+  .profile-page > .profile-tabs {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .github-streak-section,
+  .github-streak-image-link,
+  .github-streak-image {
+    box-sizing: border-box !important;
+  }
+}
