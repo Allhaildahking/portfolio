@@ -3,7 +3,7 @@
 A social-first personal website for **Destiny Growrich** (@allhaildahking). The layout takes its cues from X: a left navigation rail, a central timeline, and a right discovery column on desktop, with a focused mobile feed.
 
 ## Pages
-- **Home:** a filterable build log with dated project updates, shipped work, experiments, and active engineering tasks.
+- **Home:** a filterable engineering changelog with URL-shareable project, status, tag, and fuzzy text filters; typed failure/invariant notes; and expandable architecture traces.
 - **Explore:** original field notes on AI systems, software architecture, market infrastructure, and lessons from building.
 - **About:** the profile page, including the cover, avatar, bio, and background.
 - **Projects:** five selected builds, each with its own visual identity, honest development-stage labels, and repository links.
@@ -16,7 +16,7 @@ HTML, CSS, and vanilla JavaScript. No frontend build step or backend service is 
 
 ## Privacy and data
 
-The site is a static portfolio. It does not collect visitor accounts, likes, comments, reposts, bookmarks, or public view counts. Search and build-log filters run locally in the browser.
+The site is a static portfolio. It does not collect visitor accounts, likes, comments, reposts, bookmarks, or public view counts. Search and build-log filters run locally in the browser. Build-log filter state is encoded in URL query parameters so individual views can be shared. Clipboard actions are visitor-triggered and do not send data to a server.
 
 ## Deploy
 
