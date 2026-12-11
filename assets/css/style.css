@@ -2108,38 +2108,36 @@ body.command-deck-open { overflow:hidden; }
 }
 
 
-/* Command Deck lives inside the existing mobile navigation. */
-.mobile-bottom .command-nav-item {
+/* Command Deck is a quiet utility in the mobile header, not a nav destination. */
+.mobile-top .command-top-trigger {
   appearance:none;
   -webkit-appearance:none;
-  border:0;
-  background:transparent;
-  color:#d8dbe1;
   display:grid;
-  flex:1 1 0;
-  min-width:0;
-  justify-items:center;
-  align-content:center;
-  gap:2px;
-  padding:0 2px;
-  font:inherit;
+  place-items:center;
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  margin-left:auto;
+  margin-right:10px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:#aeb9c8;
+  background:transparent;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
-.mobile-bottom .command-nav-item .ui-icon {
-  width:19px;
-  height:19px;
+.mobile-top .command-top-trigger .ui-icon {
+  width:17px;
+  height:17px;
   stroke-width:1.8;
 }
-.mobile-bottom .command-nav-item small {
-  color:var(--muted);
-  font-size:8px;
-  line-height:1.2;
+.mobile-top .command-top-trigger:active,
+.mobile-top .command-top-trigger:focus-visible {
+  color:var(--blue);
+  border-color:var(--blue);
 }
-.mobile-bottom .command-nav-item:active,
-.mobile-bottom .command-nav-item:focus-visible { color:var(--blue); }
-.mobile-bottom .command-nav-item:focus-visible {
-  outline:1px solid var(--blue);
-  outline-offset:-3px;
-  border-radius:8px;
+.mobile-top .command-top-trigger:focus-visible {
+  outline:2px solid var(--blue);
+  outline-offset:2px;
 }
