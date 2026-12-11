@@ -195,8 +195,8 @@ button,input {
   position:sticky;
   top:0;
   z-index:5;
-  background:#08090beF;
-  backdrop-filter:blur(14px);
+  background:rgba(8,9,11,.97);
+  
   border-bottom:1px solid var(--line)
 }
 
@@ -937,9 +937,8 @@ button,input {
     position:sticky;
     top:0;
     z-index:8;
-    background:#08090bed;
-    backdrop-filter:blur(14px)
-  }
+    background:rgba(8,9,11,.97);
+    }
 
   .mobile-top .brand {
     width:38px;
@@ -1202,7 +1201,7 @@ button,input {
 .brand-mark{font-size:30px}
 .timeline-tabs{grid-template-columns:repeat(2,1fr)}
 .mobile-top,.mobile-bottom{display:none}
-.page-top{height:54px;position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#000000eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.page-top{height:54px;position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#000000eF;border-bottom:1px solid var(--line)}
 .page-top h1{font-size:19px;margin:0;letter-spacing:-.04em}
 .page-top>span{color:var(--muted);font-size:11px}
 .feed-intro{padding:17px 18px 12px;border-bottom:1px solid var(--line)}
@@ -1313,7 +1312,7 @@ button,input {
  .app-shell{display:block;width:100%;max-width:600px;margin:0 auto;padding-bottom:62px}
  .left-rail,.right-rail{display:none}
  .timeline{width:100%;max-width:none;border:0;min-height:100vh}
- .mobile-top{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:10;background:#000e;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+ .mobile-top{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:10;background:#000e;border-bottom:1px solid var(--line)}
  .mobile-top strong{font:9px var(--mono);letter-spacing:.14em}
  .mobile-top .brand{width:36px;height:36px}
  .mobile-top .brand-mark{font-size:23px}
@@ -1446,7 +1445,7 @@ button,input {
   top: 0;
   z-index: 5;
   background: #000000ed;
-  backdrop-filter: blur(14px);
+  
 }
 .project-tile {
   display: block;
@@ -1561,7 +1560,7 @@ input:focus-visible {
 .explore-page .explore-header h1{font-size:25px}
 .explore-page .explore-header p{font-size:12px;line-height:1.6}
 .explore-search{background:#11151c;border-color:#29313d;min-height:44px}
-.explore-tabs{position:sticky;top:0;z-index:6;background:#08090bf2;backdrop-filter:blur(16px)}
+.explore-tabs{position:sticky;top:0;z-index:6;background:#08090bf2;}
 .explore-tabs button{font-size:12px}
 .explore-section-heading{padding:22px 19px 15px}
 .explore-section-heading h2{font-size:19px}
@@ -1906,7 +1905,7 @@ body.entry-locked { overflow: hidden; }
 .project-tile:hover .tile-art img{transform:scale(1.035);filter:saturate(1.08)}
 .project-tile{transition:border-color .28s ease,transform .28s cubic-bezier(.2,.75,.2,1),box-shadow .28s ease}
 .project-tile:hover{transform:translateY(-4px);box-shadow:0 16px 44px #0008}
-.tile-stage{position:absolute;z-index:2;top:12px;left:12px;padding:6px 9px;border:1px solid #ffffff28;border-radius:999px;background:#080b10d9;color:#d8dce5;font:8px var(--mono);letter-spacing:.1em;backdrop-filter:blur(12px)}
+.tile-stage{position:absolute;z-index:2;top:12px;left:12px;padding:6px 9px;border:1px solid #ffffff28;border-radius:999px;background:#080b10d9;color:#d8dce5;font:8px var(--mono);letter-spacing:.1em;}
 .tile-stage.live{color:#9ce5bb;border-color:#3c9e6c66}
 .tile-links{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:11px;border-top:1px solid var(--line)}
 .tile-links a{font-size:10px;font-weight:700;color:#83b8ff;transition:color .2s ease,transform .2s ease}
@@ -2004,4 +2003,15 @@ html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+
+/* Mobile rendering safety */
+@media (max-width:760px) {
+  .mobile-top,
+  .timeline-tabs {
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    background:rgba(8,9,11,.97);
+  }
 }
