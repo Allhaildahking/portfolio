@@ -84,7 +84,7 @@
     if (item.href || item.action !== "email") close();
   };
 
-  const render = () => {
+  const fuzzyMatch = (value, query) => {\n    if (!query) return true;\n    const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g, "");\n    const haystack = normalize(value), needle = normalize(query);\n    if (!needle) return true;\n    if (haystack.includes(needle)) return true;\n    let cursor = 0;\n    for (const character of needle) { cursor = haystack.indexOf(character, cursor); if (cursor < 0) return false; cursor++; }\n    return true;\n  };\n\n  const render = () => {
     const q = input.value.trim().toLowerCase();
     visible = commands.filter(item => (item.title + " " + item.detail + " " + item.group + " " + item.keys).toLowerCase().includes(q));
     active = Math.min(active, Math.max(0, visible.length - 1));
