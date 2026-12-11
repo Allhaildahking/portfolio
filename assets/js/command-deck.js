@@ -22,19 +22,30 @@
   root.innerHTML = '<div class="command-backdrop" data-close></div><section class="command-panel" role="dialog" aria-modal="true" aria-label="Command deck"><div class="command-topline"><span class="command-mark">A</span><span>COMMAND DECK <small> / ALLHAILDAHKING</small></span><button class="command-close" type="button" aria-label="Close command deck" data-close>ESC</button></div><div class="command-search-wrap"><span aria-hidden="true">⌕</span><input class="command-search" type="search" placeholder="Where do you want to go?" autocomplete="off" aria-label="Search commands"><kbd>ESC</kbd></div><div class="command-results" role="listbox" aria-label="Available commands"></div><footer class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Open</span><span><kbd>ESC</kbd> Close</span></footer></section>';
   document.body.append(root);
 
-  const mobileTop = document.querySelector(".mobile-top");
-  if (mobileTop) {
-    const deckTrigger = document.createElement("button");
-    deckTrigger.type = "button";
-    deckTrigger.className = "command-top-trigger";
-    deckTrigger.setAttribute("aria-label", "Open command deck");
-    deckTrigger.setAttribute("title", "Command Deck");
-    deckTrigger.innerHTML = '<i class="ui-icon" data-lucide="command" aria-hidden="true"></i>';
-    deckTrigger.addEventListener("click", () => open());
-    const avatarLink = mobileTop.querySelector('a[href="./about.html"]');
-    if (avatarLink) mobileTop.insertBefore(deckTrigger, avatarLink);
-    else mobileTop.append(deckTrigger);
-    if (window.lucide) window.lucide.createIcons({ attrs: { "stroke-width": 1.8 } });
+  const mobileBrand = document.querySelector(".mobile-top .brand");
+  const mobileBrandMark = mobileBrand?.querySelector(".brand-mark");
+  if (mobileBrand && mobileBrandMark) {
+    let holdTimer;
+    let deckOpenedByHold = false;
+    mobileBrand.title = "Tap for Home · hold for Command Deck";
+    mobileBrand.setAttribute("aria-label", "Home. Press and hold to open Command Deck");
+    mobileBrand.addEventListener("pointerdown", () => {
+      deckOpenedByHold = false;
+      holdTimer = window.setTimeout(() => {
+        deckOpenedByHold = true;
+        open();
+      }, 550);
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(type => {
+      mobileBrand.addEventListener(type, () => window.clearTimeout(holdTimer));
+    });
+    mobileBrand.addEventListener("click", event => {
+      if (!deckOpenedByHold) return;
+      event.preventDefault();
+      event.stopPropagation();
+      deckOpenedByHold = false;
+    });
+    mobileBrand.addEventListener("contextmenu", event => event.preventDefault());
   }
 
   const input = root.querySelector(".command-search");
