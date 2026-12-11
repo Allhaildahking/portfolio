@@ -22,15 +22,18 @@
   root.innerHTML = '<div class="command-backdrop" data-close></div><section class="command-panel" role="dialog" aria-modal="true" aria-label="Command deck"><div class="command-topline"><span class="command-mark">A</span><span>COMMAND DECK <small> / ALLHAILDAHKING</small></span><button class="command-close" type="button" aria-label="Close command deck" data-close>ESC</button></div><div class="command-search-wrap"><span aria-hidden="true">⌕</span><input class="command-search" type="search" placeholder="Where do you want to go?" autocomplete="off" aria-label="Search commands"><kbd>ESC</kbd></div><div class="command-results" role="listbox" aria-label="Available commands"></div><footer class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Open</span><span><kbd>ESC</kbd> Close</span></footer></section>';
   document.body.append(root);
 
-  const mobileNav = document.querySelector(".mobile-bottom");
-  if (mobileNav) {
+  const mobileTop = document.querySelector(".mobile-top");
+  if (mobileTop) {
     const deckTrigger = document.createElement("button");
     deckTrigger.type = "button";
-    deckTrigger.className = "command-nav-item";
+    deckTrigger.className = "command-top-trigger";
     deckTrigger.setAttribute("aria-label", "Open command deck");
-    deckTrigger.innerHTML = '<i class="ui-icon" data-lucide="command" aria-hidden="true"></i><small>Deck</small>';
+    deckTrigger.setAttribute("title", "Command Deck");
+    deckTrigger.innerHTML = '<i class="ui-icon" data-lucide="command" aria-hidden="true"></i>';
     deckTrigger.addEventListener("click", () => open());
-    mobileNav.append(deckTrigger);
+    const avatarLink = mobileTop.querySelector('a[href="./about.html"]');
+    if (avatarLink) mobileTop.insertBefore(deckTrigger, avatarLink);
+    else mobileTop.append(deckTrigger);
     if (window.lucide) window.lucide.createIcons({ attrs: { "stroke-width": 1.8 } });
   }
 
