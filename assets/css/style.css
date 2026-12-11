@@ -1922,7 +1922,7 @@ html { scroll-behavior: smooth; }
 }
 .project-tile { contain: layout paint style; }
 .post { contain: content; }
-.tile-art img, .feed-project-art img { display: none !important; }
+.tile-art img, .feed-project-art img { display: block; }
 .tile-topline {
   min-height: 58px;
   box-sizing: border-box;
@@ -1966,7 +1966,7 @@ html { scroll-behavior: smooth; }
   background: linear-gradient(110deg,#142238 0%,#0c121c 62%,#0a0d12 100%);
 }
 .feed-project-art:before, .feed-project-art:after { display: none; }
-.feed-project-art img { display: none !important; }
+.feed-project-art img { display: block; }
 .feed-project-art span { font-size: 21px; letter-spacing: .08em; }
 .feed-project-art small { letter-spacing: .12em; }
 .feed-project-card:hover .feed-project-art img { transform: none; }
@@ -2113,3 +2113,62 @@ body.command-deck-open { overflow:hidden; }
   outline:2px solid var(--blue);
   outline-offset:2px;
 }
+
+
+/* Build log: clearer hierarchy, filters, and honest progress markers. */
+.build-log-hero{padding:28px 20px 22px;background:radial-gradient(ellipse at 85% 5%,#17304a66,transparent 45%),linear-gradient(145deg,#0d1118,#050607 72%);border-bottom:1px solid var(--line)}
+.build-log-kicker{display:flex;align-items:center;gap:8px;color:#8da3bb;font:9px var(--mono);letter-spacing:.12em;flex-wrap:wrap}
+.status-pulse{width:7px;height:7px;border-radius:50%;background:#48c78e;box-shadow:0 0 0 4px #48c78e1c}
+.build-log-hero h1{margin:17px 0 8px;font-size:clamp(25px,5vw,34px);line-height:1.08;letter-spacing:-.055em}
+.build-log-hero>p{max-width:460px;margin:0;color:#a5adb8;font-size:13px;line-height:1.7}
+.build-log-hero-foot{display:flex;justify-content:space-between;gap:12px;margin-top:23px;padding-top:13px;border-top:1px solid #ffffff14;color:#748397;font:8px var(--mono);letter-spacing:.12em}
+.build-log-hero-foot span:last-child{color:#b9c7d8}
+.build-log-controls{position:sticky;top:54px;z-index:4;padding:13px 16px 11px;background:#050607f2;border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.build-log-controls-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.build-log-controls-top strong{font:800 9px var(--mono);letter-spacing:.15em;color:#c5d0dc}
+.build-log-controls-top span{font:9px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.build-log-filters{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:1px 0 3px}
+.build-log-filters::-webkit-scrollbar{display:none}
+.build-log-filters button{flex:none;min-height:31px;padding:0 11px;border:1px solid #2d333a;border-radius:999px;background:#101317;color:#929ba6;font-size:10px;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.build-log-filters button:hover{border-color:#526274;color:#e5edf5}
+.build-log-filters button[aria-pressed=true]{border-color:#1d9bf0;background:#0b2638;color:#d9efff}
+.build-entry{position:relative}
+.build-entry .post-byline{flex-wrap:wrap}
+.build-entry-meta{display:flex;align-items:center;gap:8px;margin-top:11px}
+.build-entry-index{color:#748397;font:8px var(--mono);letter-spacing:.12em}
+.build-state{display:inline-flex;align-items:center;min-height:20px;padding:3px 7px;border:1px solid #3c4652;border-radius:4px;font:8px var(--mono);letter-spacing:.08em}
+.build-state.shipped{color:#9ddbb8;border-color:#39775480;background:#10251b}
+.build-state.progress{color:#a9cbf2;border-color:#41658a80;background:#101e2d}
+.build-entry-note{margin-top:12px;padding:10px 12px;border-left:2px solid #34516e;background:#0d1219;color:#9ca9b7;font-size:10px;line-height:1.6}
+.build-entry-note strong{color:#d6e0eb}
+.post[data-project][hidden]{display:none!important}
+@media(max-width:760px){
+ .build-log-hero{padding:24px 15px 19px}
+ .build-log-hero h1{font-size:27px}
+ .build-log-controls{top:54px;padding:11px 12px 9px}
+ .build-log-filters button{min-height:33px;padding:0 12px}
+ .build-entry .post-byline{gap:5px}
+ .build-entry .post-timestamp{margin-left:auto}
+ .build-log-hero-foot{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.build-log-filters button{transition:none}}
+
+/* Project gallery artwork: lightweight CSS illustrations, not fake product screenshots. */
+.project-visual{position:relative;display:grid;place-items:center;aspect-ratio:16/7;min-height:142px;overflow:hidden;isolation:isolate;border-bottom:1px solid #ffffff12;background:#0b1119}
+.project-visual:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.project-visual:after{content:"";position:absolute;width:54%;aspect-ratio:1;border:1px solid #8bb8e22a;border-radius:50%;box-shadow:0 0 0 18px #8bb8e20b,0 0 0 42px #8bb8e208,0 0 75px #1d9bf022}
+.project-visual-word{position:relative;z-index:1;color:#e3edf8;font:700 clamp(17px,3vw,27px) var(--mono);letter-spacing:.13em;text-shadow:0 4px 28px #000}
+.project-visual-caption{position:absolute;z-index:2;left:15px;bottom:12px;color:#8da6c2;font:8px var(--mono);letter-spacing:.13em}
+.project-visual--council{background:radial-gradient(ellipse at 50% 48%,#1b4260 0,#101d2b 43%,#080b10 80%)}
+.project-visual--council:after{width:38%;border-style:dashed;transform:rotate(-18deg)}
+.project-visual--mars{background:radial-gradient(ellipse at 50% 50%,#263d36 0,#111c1a 42%,#080b0a 80%)}
+.project-visual--mars:after{width:44%;border-color:#91c9a044;border-radius:24%;transform:rotate(45deg)}
+.project-visual--radar{background:radial-gradient(ellipse at 50% 50%,#253d35 0,#101c1a 43%,#080b0a 80%)}
+.project-visual--radar:after{width:48%;border-color:#8ac8a044;border-right-color:#8ac8a0aa;border-radius:50%;transform:rotate(-25deg)}
+.project-visual--oracle{background:radial-gradient(ellipse at 50% 50%,#3b3020 0,#1b1711 43%,#090908 80%)}
+.project-visual--oracle:after{width:48%;border-color:#d6b77a55;border-radius:4px;transform:rotate(45deg)}
+.project-visual--babel{background:radial-gradient(ellipse at 50% 50%,#3b293a 0,#1d1520 43%,#09080b 80%)}
+.project-visual--babel:after{width:50%;border-color:#d0a2d344;border-radius:50%;transform:scaleX(.55)}
+.project-tile{overflow:hidden}
+.project-tile .tile-topline{border-top:0}
+@media(max-width:760px){.project-visual{aspect-ratio:16/8;min-height:132px}.project-visual-caption{left:12px;bottom:10px}}
