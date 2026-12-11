@@ -29,13 +29,12 @@ const sha256 = async (value: string) => {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 };
 
-// Supabase's edge gateway supplies X-Forwarded-For. Use its final hop rather
-// than the first caller-controlled value, and reject missing/malformed identities.
+// Supabase's hosted Edge Functions pass through Cloudflare, which overwrites
+// CF-Connecting-IP with the connecting client's address. Do not trust XFF here:
+// callers can supply spoofed entries in that header.
 const getTrustedClientIp = (request: Request): string | null => {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (!forwarded) return null;
-  const candidate = forwarded.split(",").map((part) => part.trim()).filter(Boolean).at(-1) || "";
-  const ipv4 = /^(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
+  const candidate = request.headers.get("cf-connecting-ip")?.trim() || "";
+  const ipv4 = /^(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)(?:\\.(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)){3}$/;
   const ipv6 = /^[0-9a-f:]+$/i.test(candidate) && candidate.includes(":") && candidate.length <= 45;
   return ipv4.test(candidate) || ipv6 ? candidate : null;
 };
