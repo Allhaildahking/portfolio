@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://allhaildahking.netlify.app/sitemap.xml
