@@ -38,6 +38,10 @@ The database tables have Row Level Security enabled and no public table policies
 
 The frontend stays inactive until the Supabase URL and anon key are configured, so the live site won't show non-working controls while setup is incomplete.
 
+## Deploy
+
+This is a static site. Netlify publishes the repository root directly; no build command or framework runtime is required. The deploy configuration lives in `netlify.toml`.
+
 ## Run locally
 ```bash
 git clone https://github.com/Allhaildahking/portfolio.git
@@ -47,6 +51,6 @@ python -m http.server 8000
 Open http://localhost:8000.
 
 ## Links
-- Live site: https://allhaildahking.github.io/portfolio/
+- Live site: https://allhaildahking-portfolio.netlify.app/
 - GitHub: https://github.com/Allhaildahking
 - X: https://x.com/allhaildahking
