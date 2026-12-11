@@ -1,3 +1,20 @@
-.netlify
+# Hosting and local tooling
+.netlify/
 .DS_Store
 Thumbs.db
+
+# Environment files (keep only a safe template)
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local dependencies and build output
+node_modules/
+dist/
+build/
