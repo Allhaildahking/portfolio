@@ -28,6 +28,11 @@
     let holdTimer;
     let deckOpenedByHold = false;
     mobileBrand.title = "Tap for Home · hold for Command Deck";
+    const cue = document.createElement("span");
+    cue.className = "hold-a-cue";
+    cue.textContent = "HOLD";
+    cue.setAttribute("aria-hidden", "true");
+    mobileBrand.append(cue);
     mobileBrand.setAttribute("aria-label", "Home. Press and hold to open Command Deck");
     mobileBrand.addEventListener("pointerdown", () => {
       deckOpenedByHold = false;
