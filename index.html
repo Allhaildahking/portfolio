@@ -40,7 +40,7 @@
   <div class="build-log-hero-foot"><span>NO HYPE. JUST THE BUILD.</span><span>EXPECT GREATNESS</span></div>
 </section>
 <section class="build-log-controls" aria-label="Filter build log">
-  <div class="build-log-controls-top"><strong>BUILD LOG</strong><span id="build-log-count" aria-live="polite">Loading entries…</span></div>
+  <div class="build-log-controls-top"><strong>BUILD LOG</strong><span id="build-log-count" aria-live="polite">18 entries</span></div>
   <div class="build-log-filters" role="group" aria-label="Filter entries by project">
     <button type="button" data-log-filter="all" aria-pressed="true">All updates</button>
     <button type="button" data-log-filter="ai-council" aria-pressed="false">AI Council</button>
@@ -60,9 +60,9 @@
   <div class="post-content">
     <div class="post-byline"><strong>Destiny Growrich</strong><span>@allhaildahking · Portfolio · UI / UX</span><time class="post-timestamp" datetime="2026-12-11">Dec 11, 2026</time></div>
     <div class="build-entry-meta"><span class="build-entry-index">LOG 016</span><span class="build-state shipped">SHIPPED</span></div>
-    <p class="post-text">I moved the mobile Command Deck out of the navigation and hid it behind the existing A mark instead. A normal tap still goes Home; a press-and-hold opens the command palette. I'm now doing a wider visual and code cleanup so the portfolio feels like one deliberate product rather than a collection of pages.</p>
+    <p class="post-text">I moved the mobile Command Deck out of the navigation and hid it behind the existing A mark instead. A normal tap still goes Home; a press-and-hold opens the command palette. I also rebuilt the project gallery with distinct, lightweight artwork for each build and turned the homepage into a filterable log, with shipped work separated from ongoing security passes.</p>
     <div class="post-tags"><span>#Portfolio</span><span>#MobileUX</span><span>#BuildInPublic</span></div>
-    <div class="build-entry-note"><strong>Next:</strong> tighten the project gallery, improve the feed rhythm, and verify the live mobile rendering.</div>
+    <div class="build-entry-note"><strong>Next:</strong> finish hands-on mobile checks and keep the project notes current as the builds change.</div>
   </div>
 </article>
 <article class="post build-entry" data-project="ai-council" id="post-20261211-ai-council-security">
@@ -75,11 +75,20 @@
     <div class="build-entry-note"><strong>Current focus:</strong> enforce authorization on the server and prove the protections with automated tests. This work is not being marked complete yet.</div>
   </div>
 </article>
-<article class="post build-entry" data-project="mars" id="post-20261211-mars-hardening">
+<article class="post build-entry" data-project="market-radar" id="post-20261211-market-radar">
+  <a class="post-avatar" href="./about.html"><img class="avatar" src="./assets/img/1022540622_1794309018437442.jpg" alt="Destiny Growrich"></a>
+  <div class="post-content">
+    <div class="post-byline"><strong>Destiny Growrich</strong><span>@allhaildahking · Market Radar · Reliability</span><time class="post-timestamp" datetime="2026-12-11">Dec 11, 2026</time></div>
+    <div class="build-entry-meta"><span class="build-entry-index">LOG 014</span><span class="build-state progress">IN PROGRESS</span></div>
+    <p class="post-text">The latest Market Radar checks exposed a gap between collecting an event and delivering a useful alert. Some high-impact macro events were being scored too low, failed Telegram sends had no retry path, and some source updates weren't reaching Telegram at all. I'm treating classification and delivery as separate reliability problems rather than calling the feed live just because data appears on the dashboard.</p>
+    <div class="post-tags"><span>#MarketRadar</span><span>#Telegram</span><span>#Reliability</span></div>
+    <div class="build-entry-note"><strong>Still open:</strong> verify impact scoring, retry failed deliveries, and trace each source through to the alert destination.</div>
+  </div>
+</article><article class="post build-entry" data-project="mars" id="post-20261211-mars-hardening">
   <a class="post-avatar" href="./about.html"><img class="avatar" src="./assets/img/1022540622_1794309018437442.jpg" alt="Destiny Growrich"></a>
   <div class="post-content">
     <div class="post-byline"><strong>Destiny Growrich</strong><span>@allhaildahking · M.A.R.S. · Infrastructure</span><time class="post-timestamp" datetime="2026-12-11">Dec 11, 2026</time></div>
-    <div class="build-entry-meta"><span class="build-entry-index">LOG 014</span><span class="build-state progress">IN PROGRESS</span></div>
+    <div class="build-entry-meta"><span class="build-entry-index">LOG 013</span><span class="build-state progress">IN PROGRESS</span></div>
     <p class="post-text">I'm tightening the boundary between what M.A.R.S. can reason about and what it is allowed to do. This pass covers prompt-injection resistance, tool authorization, shared rate limits across HTTP and voice, and ownership checks before task features become public. I'm also adding secret scans and security regression coverage instead of relying on a one-time manual review.</p>
     <div class="post-tags"><span>#MARS</span><span>#AgentSecurity</span><span>#VoiceAI</span></div>
     <div class="build-entry-note"><strong>Still to verify:</strong> deployment configuration, repository history, automated tests, and branch protection.</div>
