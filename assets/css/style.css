@@ -1,14 +1,14 @@
 :root {
   color-scheme:dark;
-  --bg:#08090b;
-  --panel:#101216;
-  --panel2:#15181e;
-  --line:#252a33;
-  --text:#e7e9ed;
-  --muted:#858c98;
+  --bg:#000000;
+  --panel:#16181c;
+  --panel2:#202327;
+  --line:#2f3336;
+  --text:#e7e9ea;
+  --muted:#71767b;
   --dim:#5d6571;
-  --blue:#3988f7;
-  --blue-soft:#14243a;
+  --blue:#1d9bf0;
+  --blue-soft:#0b2638;
   --mono:"DM Mono",monospace;
   --sans:"Inter",sans-serif
 }
@@ -2014,4 +2014,58 @@ html { scroll-behavior: smooth; }
     backdrop-filter:none;
     background:rgba(8,9,11,.97);
   }
+}
+
+
+/* X-inspired finish: quieter surfaces, stronger feed rhythm, and consistent rails. */
+:root {
+  --bg: #000;
+  --panel: #16181c;
+  --panel2: #202327;
+  --line: #2f3336;
+  --text: #e7e9ea;
+  --muted: #71767b;
+  --blue: #1d9bf0;
+  --blue-soft: #0b2638;
+}
+body { background: var(--bg); }
+.app-shell { background: var(--bg); }
+.left-rail { border-color: var(--line); }
+.nav-item { border-radius: 999px; font-size: 19px; letter-spacing: -.02em; }
+.nav-item:hover { background: #eff3f41a; }
+.nav-item.active { color: #f7f9f9; }
+.post { border-bottom-color: var(--line); }
+.post:hover { background: #ffffff08; }
+.post-text { color: #e7e9ea; }
+.timeline-tabs, .mobile-top, .page-top {
+  background: rgba(0,0,0,.96);
+  border-color: var(--line);
+}
+.timeline-tabs a.selected:after { background: var(--blue); }
+.search-box, .side-card { background: #16181c; border-color: var(--line); }
+.side-card { border-radius: 16px; }
+.post-actions a { color: #71767b; }
+.post-actions a:hover { color: var(--blue); }
+.post-button, .contact-primary-cta, .entry-button {
+  background: var(--blue);
+  box-shadow: none;
+}
+.post-button:hover, .contact-primary-cta:hover, .entry-button:hover { background: #1a8cd8; }
+.project-tile, .feed-project-card { border-radius: 16px; border-color: var(--line); }
+.project-tile:hover, .feed-project-card:hover { border-color: #536471; }
+.mobile-bottom {
+  background: rgba(0,0,0,.98);
+  border-top-color: var(--line);
+}
+.mobile-bottom a { color: #e7e9ea; }
+.mobile-bottom a[aria-current="page"] { color: var(--blue); }
+@media (min-width: 1001px) {
+  .app-shell { grid-template-columns: 250px minmax(0,600px) 320px; }
+  .left-rail { padding-left: 16px; padding-right: 20px; }
+  .right-rail { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 760px) {
+  .post { padding-left: 14px; padding-right: 14px; }
+  .mobile-bottom { justify-content: space-around; }
+  .mobile-bottom a { gap: 3px; }
 }
