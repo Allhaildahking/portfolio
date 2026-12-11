@@ -76,10 +76,6 @@ button,input {
   letter-spacing:-.12em
 }
 
-.brand-mark span {
-  color:var(--blue)
-}
-
 .main-nav {
   display:grid;
   gap:7px;
@@ -278,10 +274,6 @@ button,input {
   letter-spacing:-.13em;
   color:#d8e6f7;
   text-shadow:0 8px 50px #3988f755
-}
-
-.cover-symbol span {
-  color:var(--blue)
 }
 
 .profile-body {
@@ -2068,4 +2060,10 @@ body { background: var(--bg); }
   .post { padding-left: 14px; padding-right: 14px; }
   .mobile-bottom { justify-content: space-around; }
   .mobile-bottom a { gap: 3px; }
+}
+
+
+/* A single feed tab should occupy the full navigation width. */
+.timeline-tabs.single-tab {
+  grid-template-columns:1fr
 }
