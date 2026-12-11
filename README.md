@@ -8,6 +8,8 @@ A social-first personal website for **Destiny Growrich** (@allhaildahking). The 
 - **About:** the profile page, including the cover, avatar, bio, and background.
 - **Projects:** five selected builds, led by AI Council, with honest development-stage labels and repository links.
 - **Contact:** ways to reach me online.
+- **Search:** client-side search across posts, notes, projects, and profile content.
+- **404:** branded recovery page for unavailable URLs.
 
 ## Tech
 HTML, CSS, and vanilla JavaScript. No frontend build step is required. The optional anonymous interaction layer uses Supabase Edge Functions and PostgreSQL.
@@ -40,7 +42,7 @@ The frontend stays inactive until the Supabase URL and anon key are configured, 
 
 ## Deploy
 
-This is a static site. Netlify publishes the repository root directly; no build command or framework runtime is required. The deploy configuration lives in `netlify.toml`.
+This is a static site. Netlify publishes the repository root directly; no build command or framework runtime is required. The deploy configuration lives in `netlify.toml`. `robots.txt` and `sitemap.xml` provide basic crawl guidance, while internal search and error pages are excluded from indexing.
 
 ## Run locally
 ```bash
