@@ -2106,3 +2106,35 @@ body.command-deck-open { overflow:hidden; }
 @media(prefers-reduced-motion:reduce) {
  .command-deck,.command-panel { transition:none; }
 }
+
+
+/* Mobile-first entry point for the Command Deck */
+.command-mobile-trigger {
+  display:none;
+  position:fixed;
+  z-index:900;
+  right:16px;
+  bottom:calc(76px + env(safe-area-inset-bottom, 0px));
+  min-width:76px;
+  min-height:52px;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:8px 12px;
+  border:1px solid #4b78a5;
+  border-radius:16px;
+  color:#f1f6fc;
+  background:linear-gradient(145deg,#17283b,#0b111a);
+  box-shadow:0 8px 28px #0009,0 0 0 1px #ffffff0a;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.command-mobile-trigger span { font-size:23px; line-height:1; color:#a9d0fa; }
+.command-mobile-trigger small { font:800 8px var(--mono); letter-spacing:.13em; }
+.command-mobile-trigger:active { transform:scale(.96); }
+@media(max-width:760px) {
+  .command-mobile-trigger { display:flex; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .command-mobile-trigger { transition:none; }
+}
