@@ -41,6 +41,7 @@
 </section>
 <section class="build-log-controls" aria-label="Filter build log">
   <div class="build-log-controls-top"><strong>BUILD LOG</strong><span id="build-log-count" aria-live="polite">18 entries</span></div>
+  <div class="build-log-query"><input id="build-log-search" type="search" placeholder="Search logs, systems, and decisions…" aria-label="Search build log"><input id="build-log-tag" type="search" placeholder="Filter #tag" aria-label="Filter by hashtag"><select id="build-log-status" aria-label="Filter by status"><option value="all">All statuses</option><option value="shipped">Shipped</option><option value="in-progress">In progress</option><option value="post-mortem">Post-mortem</option></select></div>
   <div class="build-log-filters" role="group" aria-label="Filter entries by project">
     <button type="button" data-log-filter="all" aria-pressed="true">All updates</button>
     <button type="button" data-log-filter="ai-council" aria-pressed="false">AI Council</button>
@@ -51,6 +52,7 @@
     <button type="button" data-log-filter="other" aria-pressed="false">Other</button>
   </div>
 </section>
+<section class="availability-strip" aria-label="Current availability"><div><span class="availability-kicker">CURRENTLY BUILDING</span><strong>AI systems, data pipelines, and useful web products.</strong><small>Open to engineering collaborations, AI/data builds, and web app projects.</small></div><button type="button" id="copy-project-scope">Copy project scope</button><span class="scope-copy-status" id="scope-copy-status" aria-live="polite"></span></section>
 
 <div class="feed" id="feed">
 
@@ -72,6 +74,9 @@
     <div class="build-entry-meta"><span class="build-entry-index">LOG 015</span><span class="build-state progress">IN PROGRESS</span></div>
     <p class="post-text">The next AI Council pass is about trust boundaries, not another shiny feature. I'm auditing the app against common web and AI risks, including exposed admin paths, ownership checks, client-side trust, prompt injection, unsafe user content, and missing abuse controls. The goal is to close the gaps and add regression tests before widening access.</p>
     <div class="post-tags"><span>#AICouncil</span><span>#AppSecurity</span><span>#Testing</span></div>
+    <div class="build-entry-note"><strong>Change:</strong> treat user identity, ownership, tool permissions, and model output as separate trust boundaries. A model response is data, not authorization.</div>
+    <div class="build-entry-note"><strong>Invariant:</strong> every privileged action must be authorized server-side for the current user; prompt text cannot grant capabilities.</div>
+    <details class="trace-drawer"><summary>Trace / architecture · tool trust boundary</summary><div class="trace-flow" role="img" aria-label="AI Council request flow: user request, policy and ownership checks, model orchestration, permission gate, approved tool or blocked action, audited result"><span>USER INPUT</span><b>→</b><span>POLICY + OWNERSHIP</span><b>→</b><span>MODEL</span><b>→</b><span>PERMISSION GATE</span><b>→</b><span>ALLOW / BLOCK</span><b>→</b><span>AUDIT</span></div><p>Design intent for the security pass. The audit and regression work remains in progress.</p></details>
     <div class="build-entry-note"><strong>Current focus:</strong> enforce authorization on the server and prove the protections with automated tests. This work is not being marked complete yet.</div>
   </div>
 </article>
@@ -79,9 +84,12 @@
   <a class="post-avatar" href="./about.html"><img class="avatar" src="./assets/img/1022540622_1794309018437442.jpg" alt="Destiny Growrich"></a>
   <div class="post-content">
     <div class="post-byline"><strong>Destiny Growrich</strong><span>@allhaildahking · Market Radar · Reliability</span><time class="post-timestamp" datetime="2026-12-11">Dec 11, 2026</time></div>
-    <div class="build-entry-meta"><span class="build-entry-index">LOG 014</span><span class="build-state progress">IN PROGRESS</span></div>
+    <div class="build-entry-meta"><span class="build-entry-index">LOG 014</span><span class="build-state progress">IN PROGRESS</span><span class="build-state incident">POST-MORTEM</span></div>
     <p class="post-text">The latest Market Radar checks exposed a gap between collecting an event and delivering a useful alert. Some high-impact macro events were being scored too low, failed Telegram sends had no retry path, and some source updates weren't reaching Telegram at all. I'm treating classification and delivery as separate reliability problems rather than calling the feed live just because data appears on the dashboard.</p>
     <div class="post-tags"><span>#MarketRadar</span><span>#Telegram</span><span>#Reliability</span></div>
+    <div class="build-entry-note"><strong>Failure:</strong> event classification and Telegram delivery were coupled in the operator's mental model, hiding where the pipeline lost reliability.</div>
+    <div class="build-entry-note"><strong>Invariant:</strong> a high-impact event must retain its score through delivery; a failed send must retry safely without creating duplicate alerts.</div>
+    <details class="trace-drawer"><summary>Trace / architecture · alert delivery path</summary><div class="trace-flow" role="img" aria-label="Market Radar alert flow: source ingestion, normalization and deduplication, impact scoring, delivery queue, retry or dead-letter handling, Telegram"><span>INGEST</span><b>→</b><span>NORMALIZE + DEDUPE</span><b>→</b><span>SCORE</span><b>→</b><span>QUEUE</span><b>→</b><span>RETRY / DLQ</span><b>→</b><span>TELEGRAM</span></div><p>Target architecture for the reliability pass, not a claim that every stage is already implemented.</p></details>
     <div class="build-entry-note"><strong>Still open:</strong> verify impact scoring, retry failed deliveries, and trace each source through to the alert destination.</div>
   </div>
 </article><article class="post build-entry" data-project="mars" id="post-20261211-mars-hardening">
