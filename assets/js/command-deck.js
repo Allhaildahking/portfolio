@@ -22,6 +22,14 @@
   root.innerHTML = '<div class="command-backdrop" data-close></div><section class="command-panel" role="dialog" aria-modal="true" aria-label="Command deck"><div class="command-topline"><span class="command-mark">A</span><span>COMMAND DECK <small> / ALLHAILDAHKING</small></span><button class="command-close" type="button" aria-label="Close command deck" data-close>ESC</button></div><div class="command-search-wrap"><span aria-hidden="true">⌕</span><input class="command-search" type="search" placeholder="Where do you want to go?" autocomplete="off" aria-label="Search commands"><kbd>ESC</kbd></div><div class="command-results" role="listbox" aria-label="Available commands"></div><footer class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Open</span><span><kbd>ESC</kbd> Close</span></footer></section>';
   document.body.append(root);
 
+  const mobileTrigger = document.createElement("button");
+  mobileTrigger.type = "button";
+  mobileTrigger.className = "command-mobile-trigger";
+  mobileTrigger.setAttribute("aria-label", "Open command deck");
+  mobileTrigger.innerHTML = '<span aria-hidden="true">⌕</span><small>EXPLORE</small>';
+  mobileTrigger.addEventListener("click", open);
+  document.body.append(mobileTrigger);
+
   const input = root.querySelector(".command-search");
   const results = root.querySelector(".command-results");
   let visible = [];
