@@ -51,6 +51,6 @@ python -m http.server 8000
 Open http://localhost:8000.
 
 ## Links
-- Live site: https://allhaildahking-portfolio.netlify.app/
+- Live site: https://allhaildahking.netlify.app/
 - GitHub: https://github.com/Allhaildahking
 - X: https://x.com/allhaildahking
