@@ -27,7 +27,7 @@
   mobileTrigger.className = "command-mobile-trigger";
   mobileTrigger.setAttribute("aria-label", "Open command deck");
   mobileTrigger.innerHTML = '<span aria-hidden="true">⌕</span><small>EXPLORE</small>';
-  mobileTrigger.addEventListener("click", open);
+  mobileTrigger.addEventListener("click", () => open());
   document.body.append(mobileTrigger);
 
   const input = root.querySelector(".command-search");
