@@ -2108,35 +2108,7 @@ body.command-deck-open { overflow:hidden; }
 }
 
 
-/* Command Deck is a quiet utility in the mobile header, not a nav destination. */
-.mobile-top .command-top-trigger {
-  appearance:none;
-  -webkit-appearance:none;
-  display:grid;
-  place-items:center;
-  flex:0 0 34px;
-  width:34px;
-  height:34px;
-  margin-left:auto;
-  margin-right:10px;
-  padding:0;
-  border:1px solid var(--line);
-  border-radius:50%;
-  color:#aeb9c8;
-  background:transparent;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-.mobile-top .command-top-trigger .ui-icon {
-  width:17px;
-  height:17px;
-  stroke-width:1.8;
-}
-.mobile-top .command-top-trigger:active,
-.mobile-top .command-top-trigger:focus-visible {
-  color:var(--blue);
-  border-color:var(--blue);
-}
+
 .mobile-top .command-top-trigger:focus-visible {
   outline:2px solid var(--blue);
   outline-offset:2px;
