@@ -2229,3 +2229,51 @@ body.command-deck-open { overflow:hidden; }
   .contact-external svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
  }
 }
+
+/* Homepage positioning: explain the work before showing the work log. */
+.home-intro{padding:38px 30px 28px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 88% 8%,rgba(29,155,240,.13),transparent 42%),linear-gradient(155deg,#090e15 0%,#050608 72%)}
+.home-intro-kicker,.home-proof,.home-section-heading>div>span,.home-project-index,.home-buildlog-heading>span{font:9px var(--mono);letter-spacing:.14em;color:#8da8c7}
+.home-intro-kicker{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.home-intro h1{max-width:680px;margin:22px 0 14px;font-size:clamp(34px,5.4vw,55px);line-height:1.06;letter-spacing:-.065em;font-weight:800}
+.home-intro h1 span{color:#55aaf2}
+.home-intro-lead{max-width:570px;margin:0;color:#aeb8c5;font-size:15px;line-height:1.75}
+.home-service-list{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
+.home-service-list span{display:inline-flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #26394d;border-radius:9px;background:#0b121b;color:#d5e1ef;font-size:11px}
+.home-service-list .ui-icon{width:15px;height:15px;color:#58aaf0}
+.home-intro-actions{display:flex;flex-wrap:wrap;gap:10px}
+.home-primary-action,.home-secondary-action{min-height:46px;padding:0 16px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:700}
+.home-primary-action{background:#1d9bf0;color:#fff;box-shadow:0 8px 24px #1d9bf02b}
+.home-secondary-action{border:1px solid #34485e;background:#0b1119;color:#dce9f7}
+.home-intro-actions .ui-icon,.home-section-heading .ui-icon{width:15px;height:15px}
+.home-proof{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:27px;padding-top:17px;border-top:1px solid #ffffff12;font-size:8px}
+.home-proof span+span:before{content:"/";margin-right:18px;color:#42688d}
+.home-featured{padding:25px 22px 26px;border-bottom:1px solid var(--line)}
+.home-section-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:16px}
+.home-section-heading h2,.home-buildlog-heading h2{font-size:20px;letter-spacing:-.04em;margin:6px 0 0}
+.home-section-heading>a{display:inline-flex;align-items:center;gap:5px;color:#70b8f2;font-size:11px;white-space:nowrap}
+.home-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.home-featured-grid>a{min-width:0;min-height:128px;padding:14px;border:1px solid #26313e;border-radius:12px;background:linear-gradient(145deg,#0d141e,#07090d);display:flex;flex-direction:column;gap:9px;transition:border-color .18s,transform .18s}
+.home-featured-grid>a:hover{border-color:#397cb5;transform:translateY(-2px)}
+.home-project-index{font-size:8px;color:#5da9ec}
+.home-featured-grid strong{font-size:14px}
+.home-featured-grid small{font-size:10px;line-height:1.6;color:var(--muted)}
+.home-buildlog-heading{padding:25px 22px 13px}
+.home-buildlog-heading h2{font-size:23px}
+.home-buildlog-heading p{font-size:12px;color:var(--muted);margin:7px 0 0;line-height:1.6}
+@media(max-width:760px){
+ .home-intro{padding:29px 19px 22px}
+ .home-intro h1{font-size:clamp(34px,9vw,43px);line-height:1.04;margin-top:19px}
+ .home-intro-lead{font-size:13px;line-height:1.7}
+ .home-service-list{gap:7px;margin:19px 0}
+ .home-service-list span{font-size:10px;padding:8px 9px}
+ .home-intro-actions{display:grid;grid-template-columns:1fr 1fr}
+ .home-primary-action,.home-secondary-action{padding:0 10px;font-size:11px}
+ .home-proof{gap:8px 12px;font-size:7px;line-height:1.5}
+ .home-proof span+span:before{margin-right:12px}
+ .home-featured{padding:21px 17px}
+ .home-featured-grid{grid-template-columns:1fr;gap:8px}
+ .home-featured-grid>a{min-height:0;padding:13px;display:grid;grid-template-columns:1fr;gap:6px}
+ .home-featured-grid small{max-width:330px}
+ .home-buildlog-heading{padding:22px 18px 12px}
+}
+@media(min-width:761px) and (max-width:1190px){.home-intro{padding-left:24px;padding-right:24px}.home-featured-grid{grid-template-columns:1fr}}
