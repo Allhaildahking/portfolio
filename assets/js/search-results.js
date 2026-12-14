@@ -49,7 +49,7 @@
     output.innerHTML = results.slice(0, 40).map((item) =>
       '<a class="search-result-card" href="' + escapeHtml(item.href) + '"><span>' + escapeHtml(item.label) + '</span><strong>' +
       escapeHtml(item.title) + '</strong><p>' + escapeHtml(item.text.slice(0, 230)) + '</p><small>Open ' +
-      escapeHtml(item.page.replace(".html", "")) + ' ↗</small></a>'
+      escapeHtml(item.page.replace(".html", "")) + ' ↗︎</small></a>'
     ).join("");
   };
   form.addEventListener("submit", (event) => { event.preventDefault(); const q = input.value.trim(); if (q) window.location.search = "?q=" + encodeURIComponent(q); });
