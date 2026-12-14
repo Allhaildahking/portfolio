@@ -6,7 +6,7 @@
     { group: "NAVIGATE", title: "Explore", detail: "Ideas, notes, and research", icon: "◈", href: "./explore.html", keys: "notes research ideas" },
     { group: "NAVIGATE", title: "Projects", detail: "The things I'm building", icon: "▦", href: "./projects.html", keys: "work builds portfolio" },
     { group: "NAVIGATE", title: "About", detail: "The person behind the work", icon: "◎", href: "./about.html", keys: "profile bio" },
-    { group: "NAVIGATE", title: "Contact", detail: "Start a conversation", icon: "↗", href: "./contact.html", keys: "message email" },
+    { group: "NAVIGATE", title: "Contact", detail: "Start a conversation", icon: "↗︎", href: "./contact.html", keys: "message email" },
     { group: "OPEN", title: "GitHub", detail: "Source code and experiments", icon: "⌘", href: "https://github.com/Allhaildahking", external: true, keys: "repositories code" },
     { group: "OPEN", title: "X / Twitter", detail: "Find me on X", icon: "𝕏", href: "https://x.com/allhaildahking", external: true, keys: "social twitter" },
     { group: "OPEN", title: "AI Council repository", detail: "Main build · multi-model collaboration", icon: "✳", href: "https://github.com/Allhaildahking/Ai-Council-", external: true, keys: "ai council models" },
@@ -123,7 +123,7 @@
       copy.append(title, detail);
       const arrow = document.createElement("span");
       arrow.className = "command-arrow";
-      arrow.textContent = item.external ? "↗" : "↵";
+      arrow.textContent = item.external ? "↗︎" : "↵︎";
       row.append(icon, copy, arrow);
       row.addEventListener("mouseenter", () => { active = index; updateActive(); });
       row.addEventListener("click", () => run(item));
