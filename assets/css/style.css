@@ -2277,3 +2277,60 @@ body.command-deck-open { overflow:hidden; }
  .home-buildlog-heading{padding:22px 18px 12px}
 }
 @media(min-width:761px) and (max-width:1190px){.home-intro{padding-left:24px;padding-right:24px}.home-featured-grid{grid-template-columns:1fr}}
+
+
+/* iOS control consistency: stop Safari from substituting native glossy button chrome. */
+@supports (-webkit-touch-callout: none) {
+ @media (max-width: 760px) {
+  button {
+   -webkit-appearance:none;
+   appearance:none;
+   font-family:inherit;
+   -webkit-text-size-adjust:100%;
+   text-shadow:none;
+   background-image:none;
+   -webkit-tap-highlight-color:transparent;
+   touch-action:manipulation;
+  }
+  button:focus-visible,a:focus-visible {
+   outline:2px solid #55aaf2;
+   outline-offset:3px;
+  }
+  .build-log-filters button,
+  .explore-tabs button {
+   border-radius:10px;
+   white-space:nowrap;
+   min-height:42px;
+   flex:0 0 auto;
+  }
+  .global-search-form button,
+  #copy-project-scope,
+  .search-results-header button {
+   min-height:44px;
+   border-radius:12px;
+   font-weight:700;
+   letter-spacing:0;
+  }
+  .post-button,.outline-button,.home-primary-action,.home-secondary-action,
+  .contact-primary-cta,.contact-email-panel>a,.tile-links a,.news-read,
+  .trend,.post-actions a,.profile-tabs a,.timeline-tabs a {
+   -webkit-tap-highlight-color:transparent;
+   touch-action:manipulation;
+  }
+  .command-row {
+   min-height:54px;
+   border-radius:12px;
+  }
+  .command-close {
+   min-height:36px;
+   min-width:44px;
+   border-radius:9px;
+   -webkit-appearance:none;
+   appearance:none;
+  }
+  .command-arrow,.command-row-icon {
+   font-family:Arial,Helvetica,sans-serif;
+   font-variant-emoji:text;
+  }
+ }
+}
