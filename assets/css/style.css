@@ -2334,3 +2334,7 @@ body.command-deck-open { overflow:hidden; }
   }
  }
 }
+
+/* SAVORÉ restaurant concept */
+.project-visual--savore{background:radial-gradient(ellipse at 50% 50%,#3b3421 0,#1b211b 45%,#080b0a 82%)}
+.project-visual--savore:after{width:46%;border-color:#c8ad7455;border-radius:50%;box-shadow:0 0 0 16px #c8ad7410,0 0 0 38px #c8ad7408,0 0 75px #c8ad7420}
