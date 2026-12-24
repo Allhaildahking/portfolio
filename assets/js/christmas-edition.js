@@ -1,4 +1,4 @@
-/* Seasonal layer: active Dec 25, 2026 through Jan 3, 2027 in visitor local time. */
+/* Seasonal portfolio layer: active Dec 25, 2026 through Jan 3, 2027 in visitor local time. */
 (function () {
   "use strict";
   var now = new Date();
@@ -6,53 +6,53 @@
   var end = new Date(2027, 0, 4, 0, 0, 0, 0);
   if (now < start || now >= end) return;
   document.body.classList.add("christmas-edition");
+
   var snow = document.createElement("div");
   snow.className = "holiday-snow";
   snow.setAttribute("aria-hidden", "true");
   document.body.appendChild(snow);
 
-  var intro = document.querySelector(".home-intro");
-  if (intro) {
-    var kicker = document.createElement("div");
-    kicker.className = "holiday-kicker";
-    kicker.innerHTML = '<span class="holiday-star" aria-hidden="true">✦</span><span>MERRY CHRISTMAS · SEASON OF BUILDING</span>';
-    intro.insertBefore(kicker, intro.firstChild);
-    /* Audio is opt-in: no unexpected sound on page load. */
-    if ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) {
-      var soundButton = document.createElement("button");
-      soundButton.className = "holiday-santa-toggle";
-      soundButton.type = "button";
-      soundButton.setAttribute("aria-pressed", "false");
-      soundButton.textContent = "🔔 Enable Santa sounds";
-      kicker.appendChild(soundButton);
-      var enabled = false, timer = null;
-      function scheduleGreeting() {
-        if (!enabled) return;
-        timer = window.setTimeout(function () {
-          if (enabled && !document.hidden) {
-            var greeting = new SpeechSynthesisUtterance("Ho, ho, ho! Merry Christmas!");
-            greeting.lang = "en-US"; greeting.rate = 0.78; greeting.pitch = 0.72; greeting.volume = 0.72;
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(greeting);
-          }
-          scheduleGreeting();
-        }, 120000 + Math.floor(Math.random() * 120000));
+  /* Browser audio requires a user gesture. Sound is enabled by default; no visible toggle. */
+  var santa = new Audio("https://elevenlabsusercontent.com/database/workspace/708df10d935a4501a9011414901d8d4a/content_generation/wES0vvYVzrzFrPXrfaP0/Wy8iHMJFa6It3bXPtlFQ/content.mp3?Expires=1798246800&KeyName=assets-cdn-key-1&Signature=Lgk9he4vaFXx3N_aqHw7me7Kb7w=");
+  santa.preload = "auto";
+  santa.volume = 0.72;
+  var started = false;
+  var timer = null;
+
+  function scheduleGreeting() {
+    window.clearTimeout(timer);
+    if (document.hidden) return;
+    var delay = 120000 + Math.floor(Math.random() * 480001);
+    timer = window.setTimeout(function () {
+      if (document.hidden) {
+        scheduleGreeting();
+        return;
       }
-      soundButton.addEventListener("click", function () {
-        enabled = !enabled;
-        soundButton.setAttribute("aria-pressed", String(enabled));
-        soundButton.textContent = enabled ? "🔕 Santa sounds on · tap to mute" : "🔔 Enable Santa sounds";
-        window.clearTimeout(timer);
-        window.speechSynthesis.cancel();
-        if (enabled) {
-          var first = new SpeechSynthesisUtterance("Ho, ho, ho! Merry Christmas!");
-          first.lang = "en-US"; first.rate = 0.78; first.pitch = 0.72; first.volume = 0.72;
-          window.speechSynthesis.speak(first);
-          scheduleGreeting();
-        }
-      });
-    }
+      santa.currentTime = 0;
+      var playback = santa.play();
+      if (playback && typeof playback.catch === "function") playback.catch(function () {});
+      scheduleGreeting();
+    }, delay);
   }
+
+  function activateSound() {
+    if (started) return;
+    started = true;
+    scheduleGreeting();
+    document.removeEventListener("pointerdown", activateSound);
+    document.removeEventListener("keydown", activateSound);
+    document.removeEventListener("touchstart", activateSound);
+  }
+
+  document.addEventListener("pointerdown", activateSound, { once: true, passive: true });
+  document.addEventListener("keydown", activateSound, { once: true });
+  document.addEventListener("touchstart", activateSound, { once: true, passive: true });
+  document.addEventListener("visibilitychange", function () {
+    if (!started) return;
+    if (document.hidden) window.clearTimeout(timer);
+    else scheduleGreeting();
+  });
+
   var footer = document.querySelector(".timeline-footer");
   if (footer && !document.querySelector(".holiday-banner")) {
     var banner = document.createElement("section");
