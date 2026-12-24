@@ -43,3 +43,17 @@ body.christmas-edition a:hover { color:var(--gold); }
 
 /* Shared hero/section pieces used by the home overlay */
 .christmas-greeting { color:var(--gold); }
+
+/* Extra seasonal features */
+.holiday-countdown { display:block; margin-top:4px; font-weight:700; color:var(--gold); font-size:.9rem; }
+.ornament-layer { position:absolute; inset:0; pointer-events:none; }
+.ornament { position:absolute; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; box-shadow:0 0 12px currentColor, inset -3px -3px 0 rgba(0,0,0,.25); border:2px solid #fff3; animation:ornament-pop .4s ease-out; }
+@keyframes ornament-pop { from { transform:scale(0); } to { transform:scale(1); } }
+.ornament-count { color:var(--dim); font-size:.85rem; margin:8px 0 0; text-align:center; }
+.confetti { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50; }
+.confetti i { position:absolute; top:-12px; width:9px; height:14px; border-radius:2px; animation:confetti-fall 2.8s ease-in forwards; }
+@keyframes confetti-fall { to { transform:translateY(110vh) rotate(720deg); opacity:.2; } }
+.gift-box { margin:12px 0; padding:10px 16px; border-radius:999px; border:1px dashed var(--gold); background:transparent; color:var(--gold); font-weight:700; cursor:pointer; }
+.gift-box:hover { background:rgba(245,196,81,.12); }
+.gift-highlight { outline:2px solid var(--gold); outline-offset:4px; box-shadow:0 0 24px rgba(245,196,81,.5); }
+@media (prefers-reduced-motion:reduce) { .confetti { display:none; } .ornament { animation:none; } }
