@@ -54,7 +54,7 @@
   });
 
   var footer = document.querySelector(".timeline-footer");
-  if (footer && !document.querySelector(".holiday-banner")) {
+  if (footer && !document.querySelector(".holiday-banner") && !document.querySelector(".christmas-closing")) {
     var banner = document.createElement("section");
     banner.className = "holiday-banner";
     banner.setAttribute("aria-label", "Christmas greeting");
