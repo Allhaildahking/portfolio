@@ -95,7 +95,10 @@ body.christmas-edition .timeline-footer{max-width:900px;margin:0 auto}
  body.christmas-edition .christmas-brand-mark{width:36px;height:36px;font-size:15px}
  body.christmas-edition .christmas-brand strong{font-size:12px}
  body.christmas-edition .christmas-brand small{font-size:8px;max-width:180px}
- body.christmas-edition .christmas-main-nav{display:none}
+ body.christmas-edition .christmas-site-header{flex-wrap:wrap}
+ body.christmas-edition .christmas-main-nav{order:3;display:flex;width:100%;justify-content:space-between;gap:2px;overflow-x:auto;padding:2px 0 5px;scrollbar-width:none}
+ body.christmas-edition .christmas-main-nav::-webkit-scrollbar{display:none}
+ body.christmas-edition .christmas-main-nav a{padding:8px 10px;font-size:10px;white-space:nowrap}
  body.christmas-edition .christmas-talk{padding:9px 12px;font-size:10px}
  body.christmas-edition .christmas-hero{min-height:600px;display:flex;align-items:flex-start;border-radius:0 0 20px 20px}
  body.christmas-edition .christmas-hero-copy{padding:34px 20px 28px;width:100%}
