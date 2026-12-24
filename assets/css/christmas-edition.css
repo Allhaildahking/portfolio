@@ -95,3 +95,16 @@ body.christmas-edition select:focus-visible { outline:2px solid #79caff; outline
   body.christmas-edition .holiday-snow { animation:none; }
   body.christmas-edition .home-featured-grid>a { transition:none; }
 }
+
+body.christmas-edition .holiday-santa-toggle {
+  appearance:none; border:1px solid #35658e; border-radius:999px;
+  padding:7px 11px; color:#dff3ff; background:#0b2742;
+  font:600 10px var(--mono); letter-spacing:.02em; cursor:pointer;
+}
+body.christmas-edition .holiday-santa-toggle:hover,
+body.christmas-edition .holiday-santa-toggle[aria-pressed="true"] { background:#16466e; border-color:#73c7ff; }
+body.christmas-edition .holiday-santa-toggle:focus-visible { outline:2px solid #b9e6ff; outline-offset:3px; }
+@media(max-width:520px) {
+  body.christmas-edition .holiday-kicker { flex-wrap:wrap; }
+  body.christmas-edition .holiday-santa-toggle { margin-top:5px; }
+}
