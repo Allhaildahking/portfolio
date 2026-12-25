@@ -1,70 +1,39 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090b"><meta name="description" content="Original field notes on AI systems, software architecture, market infrastructure, and lessons from building.">
-<meta name="author" content="Destiny Growrich">
-<link rel="canonical" href="https://allhaildahking.netlify.app/explore.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ALLHAILDAHKING">
-<meta property="og:title" content="Explore — ALLHAILDAHKING">
-<meta property="og:description" content="Original field notes on AI systems, software architecture, market infrastructure, and lessons from building.">
+<meta name="theme-color" content="#06150b"><meta name="description" content="Architecture, build logs and lessons from Destiny Growrich's projects.">
+<meta property="og:title" content="Field notes · Destiny Growrich"><meta property="og:description" content="Architecture, build logs and lessons from Destiny Growrich's projects.">
 <meta property="og:url" content="https://allhaildahking.netlify.app/explore.html">
-<meta property="og:image" content="https://allhaildahking.netlify.app/assets/img/cover-photo.jpg">
-<meta property="og:image:alt" content="ALLHAILDAHKING — Destiny Growrich">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Explore — ALLHAILDAHKING">
-<meta name="twitter:description" content="Original field notes on AI systems, software architecture, market infrastructure, and lessons from building.">
-<meta name="twitter:image" content="https://allhaildahking.netlify.app/assets/img/cover-photo.jpg">
-<title>Explore / Destiny Growrich</title>
-<link rel="preconnect" href="https://unpkg.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/style.css?v=20261215-ios-controls"><link rel="icon" href="./assets/img/1022540622_1794309018437442.jpg">
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script><script>document.addEventListener("DOMContentLoaded",function(){if(window.lucide)lucide.createIcons({attrs:{"stroke-width":1.8}})});</script>
-<link rel="stylesheet" href="./assets/css/christmas-edition.css?v=20261225">
-</head><body><div class="app-shell">
-<aside class="left-rail">
-<a class="brand" href="./index.html" aria-label="Allhaildahking"><span class="brand-mark">A</span></a>
-<nav class="main-nav" aria-label="Main navigation">
-<a class="nav-item" href="./index.html"><span class="nav-icon"><i class="ui-icon" data-lucide="house" aria-hidden="true"></i></span><span>Home</span></a>
-<a class="nav-item active" href="./explore.html"><span class="nav-icon"><i class="ui-icon" data-lucide="search" aria-hidden="true"></i></span><span>Explore</span></a>
-<a class="nav-item" href="./projects.html"><span class="nav-icon"><i class="ui-icon" data-lucide="layout-grid" aria-hidden="true"></i></span><span>Projects</span></a>
-<a class="nav-item" href="./about.html"><span class="nav-icon"><i class="ui-icon" data-lucide="user-round" aria-hidden="true"></i></span><span>About</span></a>
-<a class="nav-item" href="./contact.html"><span class="nav-icon"><i class="ui-icon" data-lucide="mail" aria-hidden="true"></i></span><span>Contact</span></a>
-<a class="nav-item" href="https://github.com/Allhaildahking" target="_blank" rel="noreferrer"><span class="nav-icon"><i class="ui-icon" data-lucide="github" aria-hidden="true"></i></span><span>GitHub</span></a>
-</nav><a class="post-button" href="./contact.html">Message me <span>↗︎</span></a>
-<a class="mini-account" href="./about.html"><img src="./assets/img/1022540622_1794309018437442.jpg" alt=""><span><strong>Destiny Growrich</strong><small>@allhaildahking</small></span><b><i class="ui-icon" data-lucide="ellipsis" aria-hidden="true"></i></b></a>
-</aside>
-<main class="timeline explore-page">
-<header class="mobile-top"><a class="brand" href="./index.html"><span class="brand-mark">A</span></a><strong>ALLHAILDAHKING</strong><a href="./about.html"><img src="./assets/img/1022540622_1794309018437442.jpg" alt="Hooded avatar"></a></header>
-<nav class="mobile-bottom" aria-label="Mobile navigation"><a href="./index.html"><i class="ui-icon" data-lucide="house" aria-hidden="true"></i><small>Home</small></a><a href="./explore.html" aria-current="page"><i class="ui-icon" data-lucide="search" aria-hidden="true"></i><small>Explore</small></a><a href="./projects.html"><i class="ui-icon" data-lucide="layout-grid" aria-hidden="true"></i><small>Projects</small></a><a href="./about.html"><i class="ui-icon" data-lucide="user-round" aria-hidden="true"></i><small>Profile</small></a><a href="./contact.html"><i class="ui-icon" data-lucide="mail" aria-hidden="true"></i><small>Contact</small></a></nav>
-<header class="explore-header"><h1>Notes &amp; Architecture</h1><p>The decisions, mistakes and lessons from the things I'm building.</p></header>
-<div class="explore-search"><span class="search-box-icon"><i class="ui-icon" data-lucide="search" aria-hidden="true"></i></span><input id="notes-search" type="search" placeholder="Search notes..." aria-label="Search notes"></div>
-<nav class="explore-tabs" aria-label="Note categories"><button class="active" data-filter="all">All notes</button><button data-filter="architecture">Architecture</button><button data-filter="building">Build logs</button><button data-filter="learning">Learning</button></nav>
-<section class="explore-content"><div class="explore-section-heading"><div><span class="eyebrow">FIELD NOTES</span><h2 id="section-title">Ideas from the workshop</h2></div><span class="live-indicator"><i></i> CURATED</span></div>
-<div id="news-feed" class="news-feed" aria-live="polite">
-<article class="news-card note-card" data-category="architecture" id="note-design-for-failure-before-adding-more-intelligen"><div class="news-card-main"><div class="news-meta"><span class="news-source">SYSTEM DESIGN</span><span class="news-dot"></span><span class="news-category">ARCHITECTURE</span></div><h3 class="news-headline">Design for failure before adding more intelligence.</h3><p>In an AI system, model choice is only one part of reliability. Provider timeouts, malformed outputs, tool permissions, retries, and persistence need explicit boundaries. A useful fallback preserves the user's task, not merely one that returns another answer.</p><a class="news-read" href="./projects.html">Explore current builds ↗︎</a></div></article>
-<article class="news-card note-card" data-category="building" id="note-m-a-r-s-is-being-built-around-controlled-tool-us"><div class="news-card-main"><div class="news-meta"><span class="news-source">BUILD LOG</span><span class="news-dot"></span><span class="news-category">AI SYSTEMS</span></div><h3 class="news-headline">M.A.R.S. is being built around controlled tool use.</h3><p>The goal is an assistant that can reason across a conversation, use tools through clear interfaces, and keep a human in control of consequential actions. Reliability and traceability matter as much as the model behind the interface.</p><a class="news-read" href="https://github.com/Allhaildahking/M.A.R.S" target="_blank" rel="noreferrer">View M.A.R.S. repository ↗︎</a></div></article>
-<article class="news-card note-card" data-category="architecture" id="note-a-market-alert-is-only-as-good-as-its-source-and"><div class="news-card-main"><div class="news-meta"><span class="news-source">MARKET INFRASTRUCTURE</span><span class="news-dot"></span><span class="news-category">DATA PIPELINES</span></div><h3 class="news-headline">A market alert is only as good as its source and delivery path.</h3><p>Collecting headlines is the easy part. A useful pipeline needs source health checks, deduplication, impact scoring, durable event storage, and a delivery queue that retries failures without sending duplicates.</p><a class="news-read" href="https://github.com/Allhaildahking/Market-Radar-" target="_blank" rel="noreferrer">View Market Radar ↗︎</a></div></article>
-<article class="news-card note-card" data-category="learning" id="note-small-testable-changes-beat-impressive-looking-s"><div class="news-card-main"><div class="news-meta"><span class="news-source">LEARNING NOTES</span><span class="news-dot"></span><span class="news-category">ENGINEERING</span></div><h3 class="news-headline">Small, testable changes beat impressive-looking shortcuts.</h3><p>I prefer shipping in verifiable steps: define the behaviour, implement it, test failure paths, then clean up the interface. A green check is useful only when the check actually ran.</p><a class="news-read" href="./index.html">Read the build log ↗︎</a></div></article>
-</div><div class="news-source-note">Original notes from my projects and learning process. This is not a live news feed.</div></section>
-<footer class="timeline-footer">© 2026 ALLHAILDAHKING <span>MADE BY DESTINY.</span></footer>
-</main>
-<aside class="right-rail">
-<div class="search-box"><span class="search-box-icon"><i class="ui-icon" data-lucide="search" aria-hidden="true"></i></span><input id="side-search" type="search" placeholder="Search this feed" aria-label="Search this feed"></div>
-<section class="side-card"><div class="side-title">TOPICS TO FOLLOW</div>
-<a class="trend" href="https://news.google.com/search?q=artificial%20intelligence" target="_blank" rel="noreferrer"><small>AI WATCH</small><strong>Artificial intelligence</strong><span>Models, research, and companies ↗︎</span></a>
-<a class="trend" href="https://news.google.com/search?q=technology" target="_blank" rel="noreferrer"><small>TECH WATCH</small><strong>Technology</strong><span>Products, startups, and innovation ↗︎</span></a>
-<a class="trend" href="https://news.google.com/search?q=financial%20markets" target="_blank" rel="noreferrer"><small>MARKET WATCH</small><strong>Financial markets</strong><span>Business, stocks, and the economy ↗︎</span></a>
-<a class="trend" href="https://news.google.com/search?q=cryptocurrency" target="_blank" rel="noreferrer"><small>CRYPTO WATCH</small><strong>Digital assets</strong><span>Crypto industry and market news ↗︎</span></a>
+<title>Field notes · Destiny Growrich</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/christmas.css?v=20261225">
+</head><body>
+<div class="ribbon">🎄 Merry Christmas from Destiny · <b data-countdown></b></div>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="./index.html">✦ Destiny Growrich</a>
+<nav class="site-nav" aria-label="Main"><a href="./index.html">Home</a><a href="./projects.html">Projects</a><a href="./explore.html" aria-current="page">Field notes</a><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./search.html">Search</a></nav>
+</div></header>
+<main id="main">
+
+<section class="page-hero wrap">
+<p class="eyebrow">Field notes</p>
+<h1>Lessons from the workshop</h1>
+<p class="lead">The decisions, mistakes and fixes behind the things I build.</p>
 </section>
-<section class="side-card connect-card"><div class="side-title">ELSEWHERE</div><a href="https://github.com/Allhaildahking" target="_blank" rel="noreferrer">GitHub <span>↗︎</span></a><a href="https://x.com/allhaildahking" target="_blank" rel="noreferrer">X <span>↗︎</span></a></section>
-<div class="right-footer">© 2026<br><strong>ALLHAILDAHKING</strong></div>
-</aside></div>
-<script>
-const cards=[...document.querySelectorAll(".note-card")],search=document.querySelector("#notes-search");let filter="all";
-function filterNotes(){const q=search.value.trim().toLowerCase();cards.forEach(card=>{card.hidden=!(filter==="all"||card.dataset.category===filter)||!card.innerText.toLowerCase().includes(q);});}
-document.querySelectorAll(".explore-tabs button").forEach(button=>button.addEventListener("click",()=>{filter=button.dataset.filter;document.querySelectorAll(".explore-tabs button").forEach(b=>b.classList.toggle("active",b===button));filterNotes();}));
-search.addEventListener("input",filterNotes);
-</script><script src="./assets/js/site-search.js" defer></script><script src="./assets/js/command-deck.js?v=20261214" defer></script>
-<script src="./assets/js/christmas-edition.js?v=20261225" defer></script>
+<section class="section wrap">
+<div class="grid two">
+<article class="card lift"><p class="stage" style="color:#f5c451">Architecture</p><h3>Design for failure before adding more intelligence</h3><p>In AI systems the model is only part of reliability. Provider timeouts, malformed outputs, tool permissions and retries all need clear boundaries. A good fallback keeps the user's task going, not just returns another answer.</p></article>
+<article class="card lift"><p class="stage" style="color:#f5c451">Build log · AI systems</p><h3>Controlled tool use</h3><p>M.A.R.S. is built around clear tool interfaces and a human who stays in control of anything consequential. Traceability matters as much as the model behind the interface.</p></article>
+<article class="card lift"><p class="stage" style="color:#f5c451">Market infrastructure</p><h3>A market alert is only as good as its source</h3><p>Collecting headlines is the easy part. A useful pipeline needs source health checks, deduplication, impact scoring, durable storage and a delivery queue that retries without sending duplicates.</p></article>
+<article class="card lift"><p class="stage" style="color:#f5c451">Engineering</p><h3>Small, testable steps win</h3><p>Define the behaviour, build it, test the failure paths, then tidy the interface. A green check is worth more than an impressive-looking shortcut.</p></article>
+</div>
+</section>
+</main>
+<footer class="footer"><div class="wrap">
+<span>© 2026 Destiny Growrich · Expect greatness</span>
+<span><a href="https://github.com/Allhaildahking">GitHub</a> · <a href="https://x.com/allhaildahking">X</a> · <a href="https://wa.me/2349041820959">WhatsApp</a></span>
+<button type="button" data-snow aria-pressed="true">❄ Snow: on</button>
+</div></footer>
+<script src="./assets/js/christmas.js?v=20261225" defer></script>
 </body></html>
