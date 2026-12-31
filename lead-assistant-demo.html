@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<meta name="description" content="Try a concept demo of a guided lead qualification assistant by Destiny Growrich.">
+<title>Lead Assistant Demo / Destiny Growrich</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/style.css?v=20261215-ios-controls">
+<link rel="stylesheet" href="./assets/css/client-acquisition.css?v=20261231">
+</head>
+<body class="demo-page">
+<main class="demo-wrap">
+ <nav class="demo-nav" aria-label="Demo navigation">
+  <a class="demo-brand" href="./index.html"><span class="demo-brand-mark">A</span><span>DESTINY GROWRICH</span></a>
+  <a href="./contact.html">Discuss a project ↗</a>
+ </nav>
+ <header class="demo-intro">
+  <span class="demo-kicker">INTERACTIVE CONCEPT / LEAD QUALIFICATION</span>
+  <h1>Turn a website visit into a useful conversation.</h1>
+  <p>This prototype shows how a guided assistant could collect the first details from a potential customer before handing the enquiry to a business owner.</p>
+  <div class="demo-notice"><strong>Prototype notice:</strong> this is a scripted front-end demonstration. It is not connected to an AI model, does not send messages, and does not save your answers.</div>
+ </header>
+ <section class="demo-panel" aria-label="Lead assistant prototype">
+  <div class="demo-chat-head"><span class="demo-avatar" aria-hidden="true">AI</span><div><strong>Website enquiry assistant</strong><small>Concept interface · Local-only demo</small></div></div>
+  <div class="demo-bubble">Hello. I can help route your enquiry. A few quick questions will help the team understand what you need.</div>
+  <section class="demo-question-group" data-question="service">
+   <h2 class="demo-question">What are you looking to build?</h2>
+   <div class="demo-options">
+    <button type="button" data-group="service" data-choice="A business website" aria-pressed="false">A business website</button>
+    <button type="button" data-group="service" data-choice="A website with an AI assistant" aria-pressed="false">Website + AI assistant</button>
+    <button type="button" data-group="service" data-choice="Business automation" aria-pressed="false">Business automation</button>
+    <button type="button" data-group="service" data-choice="I'm exploring options" aria-pressed="false">I'm exploring options</button>
+   </div>
+  </section>
+  <section class="demo-question-group" data-question="timeline" hidden>
+   <h2 class="demo-question">When would you like to start?</h2>
+   <div class="demo-options">
+    <button type="button" data-group="timeline" data-choice="As soon as possible" aria-pressed="false">As soon as possible</button>
+    <button type="button" data-group="timeline" data-choice="Within 2–4 weeks" aria-pressed="false">Within 2–4 weeks</button>
+    <button type="button" data-group="timeline" data-choice="Within 1–2 months" aria-pressed="false">Within 1–2 months</button>
+    <button type="button" data-group="timeline" data-choice="Flexible" aria-pressed="false">I'm flexible</button>
+   </div>
+  </section>
+  <section class="demo-question-group" data-question="budget" hidden>
+   <h2 class="demo-question">What budget range have you set aside?</h2>
+   <div class="demo-options">
+    <button type="button" data-group="budget" data-choice="Under $200" aria-pressed="false">Under $200</button>
+    <button type="button" data-group="budget" data-choice="$200–$400" aria-pressed="false">$200–$400</button>
+    <button type="button" data-group="budget" data-choice="$400–$800" aria-pressed="false">$400–$800</button>
+    <button type="button" data-group="budget" data-choice="$800+" aria-pressed="false">$800+</button>
+    <button type="button" data-group="budget" data-choice="Not sure yet" aria-pressed="false">Not sure yet</button>
+   </div>
+  </section>
+  <section class="demo-summary" id="demo-summary" aria-hidden="true">
+   <h2>Enquiry summary prepared</h2>
+   <p id="demo-summary-text"></p>
+   <p>The real implementation can pass this information to a secure backend, apply business-specific qualification rules, and notify the owner.</p>
+   <a id="demo-finish" href="mailto:destinygrowrich@gmail.com">Discuss a similar setup ↗</a>
+  </section>
+  <button class="demo-reset" id="demo-reset" type="button">Reset demonstration</button>
+ </section>
+ <footer class="demo-footer">A concept by Destiny Growrich · <a href="./index.html">Back to portfolio</a></footer>
+</main>
+<script src="./assets/js/lead-assistant-demo.js" defer></script>
+</body>
+</html>
