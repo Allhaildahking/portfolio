@@ -90,6 +90,7 @@
  .contact-package p{min-height:0}
  .project-brief-form{grid-template-columns:1fr}
  .project-brief-form label.full{grid-column:auto}
+ .project-brief-form input,.project-brief-form select,.project-brief-form textarea{font-size:16px}
  .demo-wrap{width:min(100% - 24px,780px);padding-top:12px}
  .demo-panel{padding:15px}
  .demo-options{display:grid;grid-template-columns:1fr}
