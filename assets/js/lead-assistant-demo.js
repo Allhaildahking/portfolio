@@ -9,14 +9,23 @@
   document.querySelectorAll("[data-choice]").forEach((button) => {
     button.addEventListener("click", () => {
       const group = button.dataset.group;
+      const current = panels.findIndex((panel) => panel.dataset.question === group);
       selections[group] = button.dataset.choice;
       document.querySelectorAll('[data-group="' + group + '"]').forEach((item) => {
         item.setAttribute("aria-pressed", String(item === button));
       });
 
-      const current = panels.findIndex((panel) => panel.dataset.question === group);
-      const next = panels[current + 1];
-      if (next) next.hidden = false;
+      // Changing an earlier answer clears later answers so the summary stays consistent.
+      panels.slice(current + 1).forEach((panel) => {
+        const laterGroup = panel.dataset.question;
+        selections[laterGroup] = "";
+        panel.querySelectorAll("[data-choice]").forEach((item) => item.setAttribute("aria-pressed", "false"));
+        panel.hidden = true;
+      });
+      const nextPanel = panels[current + 1];
+      if (nextPanel) nextPanel.hidden = false;
+      summary.classList.remove("is-visible");
+      summary.setAttribute("aria-hidden", "true");
 
       if (Object.values(selections).every(Boolean)) {
         const result = [
