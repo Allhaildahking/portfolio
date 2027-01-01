@@ -21,11 +21,10 @@
       values.details.trim()
     ];
     const subject = "Project enquiry — " + values.service;
-    const url = "mailto:destinygrowrich@gmail.com?subject=" +
-      encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+    const url = "https://wa.me/2349041820959?text=" + encodeURIComponent(subject + "\n\n" + lines.join("\n"));
 
     const status = document.querySelector("#project-brief-status");
-    if (status) status.textContent = "Opening your email app. Review the draft and send it when ready.";
+    if (status) status.textContent = "Opening WhatsApp with your project brief. Review the message and send it when ready.";
     window.location.href = url;
   });
 })();
