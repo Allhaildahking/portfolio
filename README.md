@@ -26,7 +26,7 @@ This is a static site. Netlify publishes the repository root directly; no build 
 
 ## Run locally
 ```bash
-git clone https://github.com/Growrich Studio/portfolio.git
+git clone https://github.com/Allhaildahking/portfolio.git
 cd portfolio
 python -m http.server 8000
 ```
@@ -34,5 +34,5 @@ Open http://localhost:8000.
 
 ## Links
 - Live site: https://allhaildahking.netlify.app/
-- GitHub: https://github.com/Growrich Studio
+- GitHub: https://github.com/Allhaildahking
 - X: https://x.com/allhaildahking
