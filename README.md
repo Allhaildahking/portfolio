@@ -1,9 +1,10 @@
-# ALLHAILDAHKING — Personal site
+# GROWRICH STUDIO — Personal site
 
-A social-first personal website for **Destiny Growrich** (@allhaildahking). The layout takes its cues from X: a left navigation rail, a central timeline, and a right discovery column on desktop, with a focused mobile feed.
+A client-facing website for **Growrich Studio**, founded by Destiny Growrich. The studio builds business websites, AI systems, and practical automation.
 
 ## Pages
-- **Home:** a client-focused introduction to website development, AI lead assistants, and business automation, followed by selected work and the engineering build log.
+- **Home:** a client-focused introduction to website development, AI lead assistants, and business automation, followed by selected work.
+- **Build log:** engineering notes and project updates, separated from the client-facing homepage.
 - **Explore:** original field notes on AI systems, software architecture, market infrastructure, and lessons from building.
 - **About:** the profile page, including the cover, avatar, bio, and background.
 - **Projects:** six selected builds, each with its own visual identity, honest development-stage labels, and repository links.
@@ -25,7 +26,7 @@ This is a static site. Netlify publishes the repository root directly; no build 
 
 ## Run locally
 ```bash
-git clone https://github.com/Allhaildahking/portfolio.git
+git clone https://github.com/Growrich Studio/portfolio.git
 cd portfolio
 python -m http.server 8000
 ```
@@ -33,5 +34,5 @@ Open http://localhost:8000.
 
 ## Links
 - Live site: https://allhaildahking.netlify.app/
-- GitHub: https://github.com/Allhaildahking
+- GitHub: https://github.com/Growrich Studio
 - X: https://x.com/allhaildahking
