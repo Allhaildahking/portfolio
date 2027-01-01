@@ -97,3 +97,12 @@
  .demo-options button{text-align:left;min-height:42px}
 }
 @media(prefers-reduced-motion:reduce){.offer-card{transition:none}}
+
+
+/* Keep the engineering journal accessible without putting it in the client journey. */
+.home-buildlog-link{padding:22px 22px 25px;border-bottom:1px solid var(--line);background:#080d14}
+.home-buildlog-link>span{font:9px var(--mono);letter-spacing:.14em;color:#8da8c7}
+.home-buildlog-link h2{margin:8px 0 5px;font-size:18px;letter-spacing:-.035em}
+.home-buildlog-link p{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.6}
+.home-buildlog-link a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid #34516e;border-radius:8px;color:#9cccf5;background:#0c1723;font-size:11px;font-weight:700}
+@media(max-width:760px){.home-buildlog-link{padding:19px 18px 22px}}
